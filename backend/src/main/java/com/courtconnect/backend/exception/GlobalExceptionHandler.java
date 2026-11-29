@@ -1,5 +1,6 @@
 package com.courtconnect.backend.exception;
 
+import com.courtconnect.backend.exception.InvalidParticipationStatusException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -32,6 +33,17 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(InvalidParticipationStatusException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidParticipationStatus(
+            InvalidParticipationStatusException ex) {
+
+        Map<String, String> error = new HashMap<>();
+        error.put("message", ex.getMessage());
+
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+
 
 
 }
