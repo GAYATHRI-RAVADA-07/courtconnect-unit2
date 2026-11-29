@@ -1,6 +1,7 @@
 
 package com.courtconnect.backend.service;
 
+import com.courtconnect.backend.exception.InvalidParticipationStatusException;
 import com.courtconnect.backend.exception.DuplicateParticipationException;
 import com.courtconnect.backend.model.PlayerProfile;
 import com.courtconnect.backend.model.MatchStatus;
@@ -106,5 +107,35 @@ public class MatchParticipationService {
         }
 
         return savedParticipation;
+    }
+
+    public MatchParticipation leaveMatch(Long playerId, Long matchId) {
+
+        //1.Find the match
+        Match match = matchRepository.findById(matchId)
+                .orElseThrow(() -> new RuntimeException("Match not found"));
+
+        //2.Find the player's participation
+        MatchParticipation participation = matchParticipationRepository
+                .findByPlayer_IdAndMatch_Id(playerId, matchId)
+                .orElseThrow(() -> new RuntimeException("Participation not found"));
+
+        //3. Check whether the player has already left
+        if(participation.getStatus() != ParticipationStatus.JOINED) {
+            throw new InvalidParticipationStatusException("Player has not joined this match");
+        }
+
+        //4. Change participation status to LEFT
+        participation.setStatus(ParticipationStatus.LEFT);
+
+        //5. Reopen the match if it was full
+        if (match.getStatus() == MatchStatus.FULL) {
+            match.setStatus(MatchStatus.OPEN);
+            matchRepository.save(match);
+        }
+
+        //6.Save the participation
+        return matchParticipationRepository.save(participation);
+
     }
 }
