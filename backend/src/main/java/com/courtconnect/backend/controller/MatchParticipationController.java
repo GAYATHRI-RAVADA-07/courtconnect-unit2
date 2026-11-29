@@ -34,6 +34,16 @@ public class MatchParticipationController {
         return matchParticipationService.joinMatch(playerId, matchId);
     }
 
+    //Leave a match
+    @DeleteMapping("/leave")
+    public MatchParticipation leaveMatch(
+            @RequestParam Long playerId,@RequestParam Long matchId) {
+
+        return matchParticipationService.leaveMatch(playerId, matchId);
+
+    }
+
+
     // Get all participations
     @GetMapping
     public List<MatchParticipation> getAllParticipations() {
