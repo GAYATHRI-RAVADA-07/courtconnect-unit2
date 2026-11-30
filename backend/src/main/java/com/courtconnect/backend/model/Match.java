@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,6 +16,8 @@ import jakarta.persistence.PrePersist;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Min;
+import java.time.LocalTime;
+
 
 
 @Entity
@@ -50,24 +51,37 @@ public class Match {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @NotNull(message = "Match start time is required")
+    @Column(nullable = false)
+    private LocalTime startTime;
+
+    @NotNull(message = "Match end time is required")
+    @Column(nullable = false)
+    private LocalTime endTime;
+
     @ManyToOne
     @JoinColumn(name = "created_by_player_id", nullable = false)
     private PlayerProfile createdByPlayer;
 
-    @OneToOne
-    @JoinColumn(name = "availability_id", nullable = false, unique = true)
+    @ManyToOne
+    @JoinColumn(name = "availability_id", nullable = false)
     private CourtAvailability availability;
 
     public Match() {
     }
 
-    public Match(String sport, String skillLevel, Integer maxPlayers, String description,
-                 MatchStatus status, PlayerProfile createdByPlayer, CourtAvailability availability) {
+    public Match(String sport, String skillLevel, Integer maxPlayers,
+                 String description, MatchStatus status,
+                 LocalTime startTime, LocalTime endTime,
+                 PlayerProfile createdByPlayer, CourtAvailability availability) {
+
         this.sport = sport;
         this.skillLevel = skillLevel;
         this.maxPlayers = maxPlayers;
         this.description = description;
         this.status = status;
+        this.startTime = startTime;
+        this.endTime = endTime;
         this.createdByPlayer = createdByPlayer;
         this.availability = availability;
     }
@@ -117,6 +131,22 @@ public class Match {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(LocalTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(LocalTime endTime) {
+        this.endTime = endTime;
     }
 
     public PlayerProfile getCreatedByPlayer() {

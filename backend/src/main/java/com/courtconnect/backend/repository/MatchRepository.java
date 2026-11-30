@@ -3,5 +3,17 @@ package com.courtconnect.backend.repository;
 import com.courtconnect.backend.model.Match;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface MatchRepository extends JpaRepository<Match, Long>{
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
+public interface MatchRepository extends JpaRepository<Match, Long> {
+
+    List<Match> findByAvailability_IdAndAvailability_AvailabilityDateAndStartTimeLessThanAndEndTimeGreaterThan(
+            Long availabilityId,
+            LocalDate availabilityDate,
+            LocalTime requestedEndTime,
+            LocalTime requestedStartTime
+
+    );
 }
