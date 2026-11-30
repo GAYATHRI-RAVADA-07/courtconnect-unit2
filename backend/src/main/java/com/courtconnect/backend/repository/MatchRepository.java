@@ -9,11 +9,12 @@ import java.util.List;
 
 public interface MatchRepository extends JpaRepository<Match, Long> {
 
-    List<Match> findByAvailability_IdAndAvailability_AvailabilityDateAndStartTimeLessThanAndEndTimeGreaterThan(
-            Long availabilityId,
+    List<Match> findByAvailability_Court_IdAndAvailability_AvailabilityDateAndStartTimeLessThanAndEndTimeGreaterThan(
+            Long courtId,
             LocalDate availabilityDate,
             LocalTime requestedEndTime,
             LocalTime requestedStartTime
+
 
     );
 }
