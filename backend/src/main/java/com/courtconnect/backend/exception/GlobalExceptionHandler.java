@@ -1,5 +1,6 @@
 package com.courtconnect.backend.exception;
 
+import com.courtconnect.backend.exception.MatchTimeConflictException;
 import com.courtconnect.backend.exception.InvalidParticipationStatusException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -42,6 +43,16 @@ public class GlobalExceptionHandler {
         error.put("message", ex.getMessage());
 
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(MatchTimeConflictException.class)
+    public ResponseEntity<Map<String, String>> handleMatchTimeConflict(
+            MatchTimeConflictException ex) {
+
+        Map<String, String> error = new HashMap<>();
+        error.put("message", ex.getMessage());
+
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
 

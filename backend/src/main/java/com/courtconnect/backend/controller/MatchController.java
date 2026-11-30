@@ -2,6 +2,7 @@ package com.courtconnect.backend.controller;
 
 import com.courtconnect.backend.model.Match;
 import com.courtconnect.backend.repository.MatchRepository;
+import com.courtconnect.backend.service.MatchService;
 
 import jakarta.validation.Valid;
 
@@ -16,14 +17,16 @@ import java.util.List;
 public class MatchController {
 
     private final MatchRepository matchRepository;
+    private final MatchService matchService;
 
-    public MatchController(MatchRepository matchRepository) {
+    public MatchController(MatchRepository matchRepository, MatchService matchService) {
         this.matchRepository = matchRepository;
+        this.matchService = matchService;
     }
 
     @PostMapping
     public Match createMatch(@Valid @RequestBody Match match) {
-        return matchRepository.save(match);
+        return matchService.createMatch(match);
     }
 
     @GetMapping

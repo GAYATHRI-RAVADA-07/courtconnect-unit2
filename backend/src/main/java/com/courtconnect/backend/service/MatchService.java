@@ -1,5 +1,6 @@
 package com.courtconnect.backend.service;
 
+import com.courtconnect.backend.exception.MatchTimeConflictException;
 import com.courtconnect.backend.model.AvailabilityStatus;
 import com.courtconnect.backend.model.CourtAvailability;
 import com.courtconnect.backend.model.Match;
@@ -60,7 +61,7 @@ public class MatchService {
                 );
 
         if (!overlappingMatches.isEmpty()) {
-            throw new RuntimeException("This court already has a match scheduled during that time");
+            throw new MatchTimeConflictException("This court already has a match scheduled during that time");
         }
 
         match.setCreatedByPlayer(player);
