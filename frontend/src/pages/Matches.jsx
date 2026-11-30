@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import MatchList from "../components/MatchList";
 import CreateMatchForm from "../components/CreateMatchForm";
 import { matches as initialMatches } from "../mockdata/matches";
@@ -6,7 +6,58 @@ import Button from "../components/Button";
 
 function Matches() {
   // Store matches, search/filter values, and form visibility
-  const [matches, setMatches] = useState(initialMatches);
+  const [matches, setMatches] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+    useEffect(() => {
+        Promise.all([
+            fetch("http://localhost:8080/api/matches"),
+            fetch("http://localhost:8080/api/match-participations"),
+        ])
+            .then(async ([matchesResponse, participationsResponse]) => {
+                if (!matchesResponse.ok || !participationsResponse.ok) {
+                    throw new Error("Failed to fetch match data");
+                }
+
+                const matchesData = await matchesResponse.json();
+                const participationsData = await participationsResponse.json();
+
+                setMatches(
+                    matchesData.map((match) => {
+                        const matchParticipations = participationsData.filter(
+                            (participation) => participation.match?.id === match.id,
+                        );
+
+                        const joinedParticipations = matchParticipations.filter(
+                            (participation) => participation.status === "JOINED",
+                        );
+
+                        return {
+                            id: match.id,
+                            sport: match.sport,
+                            skillLevel: match.skillLevel,
+                            maxPlayers: match.maxPlayers,
+                            location:
+                                match.availability?.court?.location ?? "Location unavailable",
+                            date: match.availability?.availabilityDate,
+                            time: match.availability?.startTime,
+                            organizer: "CourtConnect Player",
+                            currentPlayers: joinedParticipations.length,
+                            joined: joinedParticipations.some(
+                                (participation) => participation.player?.id === 1,
+                            ),
+                        };
+                    }),
+                );
+
+                setLoading(false);
+            })
+            .catch((error) => {
+                setError(error.message);
+                setLoading(false);
+            });
+    }, []);
+
   const [searchTerm, setSearchTerm] = useState("");
   const [skillFilter, setSkillFilter] = useState("");
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -92,10 +143,16 @@ function Matches() {
       <section className="matches-list-section">
         <h2>Available Matches</h2>
 
-        {filteredMatches.length === 0 ? (
-          <p className="no-matches">No matches found. Try a different search or skill level.</p>
+        {loading ? (
+            <p>Loading matches...</p>
+        ) : error ? (
+            <p className="no-matches">{error}</p>
+        ) : filteredMatches.length === 0 ? (
+            <p className="no-matches">
+              No matches found. Try a different search or skill level.
+            </p>
         ) : (
-          <MatchList games={filteredMatches} onJoinMatch={handleJoinMatch} />
+            <MatchList games={filteredMatches} onJoinMatch={handleJoinMatch} />
         )}
 
       </section>
