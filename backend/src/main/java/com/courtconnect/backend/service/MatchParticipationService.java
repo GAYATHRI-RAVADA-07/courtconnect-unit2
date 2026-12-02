@@ -3,6 +3,7 @@ package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.InvalidParticipationStatusException;
 import com.courtconnect.backend.exception.DuplicateParticipationException;
+import com.courtconnect.backend.exception.ResourceNotFoundException;
 import com.courtconnect.backend.model.PlayerProfile;
 import com.courtconnect.backend.model.MatchStatus;
 import com.courtconnect.backend.model.MatchParticipation;
@@ -36,11 +37,11 @@ public class MatchParticipationService {
 
         // 1. Check whether the match exists
         Match match = matchRepository.findById(matchId)
-                .orElseThrow(() -> new RuntimeException("Match not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Match not found"));
 
         // 2. Check whether the player exists
         PlayerProfile player = playerProfileRepository.findById(playerId)
-                .orElseThrow(() -> new RuntimeException("Player not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Player not found"));
 
         // 3. Check for an existing participation
         Optional<MatchParticipation> existingParticipation =
@@ -113,12 +114,12 @@ public class MatchParticipationService {
 
         //1.Find the match
         Match match = matchRepository.findById(matchId)
-                .orElseThrow(() -> new RuntimeException("Match not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Match not found"));
 
         //2.Find the player's participation
         MatchParticipation participation = matchParticipationRepository
                 .findByPlayer_IdAndMatch_Id(playerId, matchId)
-                .orElseThrow(() -> new RuntimeException("Participation not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Participation not found"));
 
         //3. Check whether the player has already left
         if(participation.getStatus() != ParticipationStatus.JOINED) {
