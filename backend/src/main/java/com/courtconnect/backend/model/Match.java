@@ -1,6 +1,7 @@
 package com.courtconnect.backend.model;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -50,12 +51,20 @@ public class Match {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @NotNull(message = "Match start time is required")
+    @Column(nullable = false)
+    private LocalTime startTime;
+
+    @NotNull(message = "Match end time is required")
+    @Column(nullable = false)
+    private LocalTime endTime;
+
     @ManyToOne
     @JoinColumn(name = "created_by_player_id", nullable = false)
     private PlayerProfile createdByPlayer;
 
-    @OneToOne
-    @JoinColumn(name = "availability_id", nullable = false, unique = true)
+    @ManyToOne
+    @JoinColumn(name = "availability_id", nullable = false)
     private CourtAvailability availability;
 
     public Match() {
@@ -117,6 +126,22 @@ public class Match {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(LocalTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(LocalTime endTime) {
+        this.endTime = endTime;
     }
 
     public PlayerProfile getCreatedByPlayer() {

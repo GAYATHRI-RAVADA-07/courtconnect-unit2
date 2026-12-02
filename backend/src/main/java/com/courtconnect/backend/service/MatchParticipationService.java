@@ -13,6 +13,7 @@ import com.courtconnect.backend.repository.MatchRepository;
 import com.courtconnect.backend.repository.MatchParticipationRepository;
 import com.courtconnect.backend.repository.PlayerProfileRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -33,6 +34,7 @@ public class MatchParticipationService {
         this.playerProfileRepository = playerProfileRepository;
     }
 
+    @Transactional
     public MatchParticipation joinMatch(Long playerId, Long matchId) {
 
         // 1. Check whether the match exists
@@ -110,6 +112,7 @@ public class MatchParticipationService {
         return savedParticipation;
     }
 
+    @Transactional
     public MatchParticipation leaveMatch(Long playerId, Long matchId) {
 
         //1.Find the match
