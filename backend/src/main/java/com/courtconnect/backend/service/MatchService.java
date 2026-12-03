@@ -122,4 +122,75 @@ public class MatchService {
                 status
         );
     }
+
+    @Transactional
+    public Match updateMatch(Long matchId, Match updatedMatch) {
+
+        Match existingMatch = matchRepository.findById(matchId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Match not found"));
+
+        if (existingMatch.getStatus() == MatchStatus.CANCELLED) {
+            throw new IllegalArgumentException("Cannot update a cancelled match");
+        }
+
+        long joinedPlayers =
+                matchParticipationService.getJoinedParticipantCount(matchId);
+
+        if (updatedMatch.getMaxPlayers() == null
+                || updatedMatch.getMaxPlayers() < joinedPlayers) {
+            throw new IllegalArgumentException(
+                    "Maximum players cannot be less than the current number of joined players");
+        }
+
+        if (updatedMatch.getStartTime() == null
+                || updatedMatch.getEndTime() == null
+                || !updatedMatch.getStartTime().isBefore(updatedMatch.getEndTime())) {
+            throw new IllegalArgumentException("Invalid match time");
+        }
+
+        CourtAvailability availability = existingMatch.getAvailability();
+
+        if (updatedMatch.getStartTime().isBefore(availability.getStartTime())
+                || updatedMatch.getEndTime().isAfter(availability.getEndTime())) {
+            throw new IllegalArgumentException(
+                    "Match time must be within court availability");
+        }
+
+        List<Match> overlappingMatches = matchRepository.findOverlappingMatches(
+                availability.getCourt().getId(),
+                availability.getAvailabilityDate(),
+                updatedMatch.getStartTime(),
+                updatedMatch.getEndTime()
+        );
+
+        boolean hasConflict = overlappingMatches.stream()
+                .anyMatch(match -> !match.getId().equals(matchId));
+
+        if (hasConflict) {
+            throw new MatchTimeConflictException(
+                    "This court already has a match scheduled during that time");
+        }
+
+        existingMatch.setSport(updatedMatch.getSport());
+        existingMatch.setSkillLevel(updatedMatch.getSkillLevel());
+        existingMatch.setDescription(updatedMatch.getDescription());
+        existingMatch.setMaxPlayers(updatedMatch.getMaxPlayers());
+        existingMatch.setStartTime(updatedMatch.getStartTime());
+        existingMatch.setEndTime(updatedMatch.getEndTime());
+
+        return matchRepository.save(existingMatch);
+    }
+
+    @Transactional
+    public void cancelMatch(Long matchId) {
+
+        Match match = matchRepository.findById(matchId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Match not found"));
+
+        match.setStatus(MatchStatus.CANCELLED);
+
+        matchRepository.save(match);
+    }
 }
