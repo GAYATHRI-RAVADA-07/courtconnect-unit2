@@ -3,6 +3,7 @@ package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.InvalidParticipationStatusException;
 import com.courtconnect.backend.exception.DuplicateParticipationException;
+import com.courtconnect.backend.exception.MatchNotOpenException;
 import com.courtconnect.backend.exception.ResourceNotFoundException;
 import com.courtconnect.backend.model.PlayerProfile;
 import com.courtconnect.backend.model.MatchStatus;
@@ -60,7 +61,7 @@ public class MatchParticipationService {
 
         // 5. Check whether the match is open
         if (match.getStatus() != MatchStatus.OPEN) {
-            throw new RuntimeException(
+            throw new MatchNotOpenException(
                     "This match is not open for joining");
         }
 
@@ -142,4 +143,12 @@ public class MatchParticipationService {
         return matchParticipationRepository.save(participation);
 
     }
+
+    public long getJoinedParticipantCount(Long matchId) {
+        return matchParticipationRepository.countByMatch_IdAndStatus(
+                matchId,
+                ParticipationStatus.JOINED
+        );
+    }
+
 }
