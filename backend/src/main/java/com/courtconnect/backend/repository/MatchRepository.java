@@ -32,6 +32,7 @@ public interface MatchRepository extends JpaRepository<Match, Long>{
     WHERE (:sport IS NULL OR LOWER(m.sport) = LOWER(:sport))
     AND (:skillLevel IS NULL OR LOWER(m.skillLevel) = LOWER(:skillLevel))
     AND (:date IS NULL OR m.availability.availabilityDate = :date)
+    AND (:status IS NOT NULL OR m.status <> com.courtconnect.backend.model.MatchStatus.CANCELLED)
     AND (:status IS NULL OR m.status = :status)
     ORDER BY m.availability.availabilityDate, m.startTime
     """)
@@ -41,4 +42,5 @@ public interface MatchRepository extends JpaRepository<Match, Long>{
             @Param("date") LocalDate date,
             @Param("status") MatchStatus status
     );
+
 }
