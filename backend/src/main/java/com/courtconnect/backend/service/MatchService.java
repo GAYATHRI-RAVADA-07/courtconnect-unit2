@@ -14,6 +14,7 @@ import com.courtconnect.backend.repository.PlayerProfileRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -106,5 +107,19 @@ public class MatchService {
                 savedMatch.getId());
 
         return savedMatch;
+    }
+
+    public List<Match> searchMatches(
+            String sport,
+            String skillLevel,
+            LocalDate date,
+            MatchStatus status) {
+
+        return matchRepository.searchMatches(
+                sport,
+                skillLevel,
+                date,
+                status
+        );
     }
 }
