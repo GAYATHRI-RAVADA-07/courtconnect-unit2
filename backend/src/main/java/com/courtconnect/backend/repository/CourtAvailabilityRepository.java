@@ -22,6 +22,8 @@ public interface CourtAvailabilityRepository extends JpaRepository<CourtAvailabi
             LocalTime requestedEndTime,
             LocalTime requestedStartTime);
 
+    boolean existsByCourt_Id(Long courtId);
+
 
 
 }

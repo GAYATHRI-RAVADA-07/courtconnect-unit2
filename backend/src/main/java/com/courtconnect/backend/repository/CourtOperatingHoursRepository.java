@@ -10,4 +10,6 @@ public interface CourtOperatingHoursRepository extends JpaRepository<CourtOperat
     boolean existsByCourt_Id(Long courtId);
     boolean existsByCourt_IdAndIdNot(Long courtId, Long id);
     Optional<CourtOperatingHours> findByCourt_Id(Long courtId);
+
+
 }
