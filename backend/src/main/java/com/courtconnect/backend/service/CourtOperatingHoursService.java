@@ -3,7 +3,9 @@ package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.ResourceNotFoundException;
 import com.courtconnect.backend.model.Court;
+import com.courtconnect.backend.model.CourtAvailability;
 import com.courtconnect.backend.model.CourtOperatingHours;
+import com.courtconnect.backend.repository.CourtAvailabilityRepository;
 import com.courtconnect.backend.repository.CourtOperatingHoursRepository;
 import com.courtconnect.backend.repository.CourtRepository;
 
@@ -17,12 +19,16 @@ public class CourtOperatingHoursService {
 
     private final CourtOperatingHoursRepository operatingHoursRepository;
     private final CourtRepository courtRepository;
+    private final CourtAvailabilityRepository availabilityRepository;
 
     public CourtOperatingHoursService(
             CourtOperatingHoursRepository operatingHoursRepository,
-            CourtRepository courtRepository) {
+            CourtRepository courtRepository,
+            CourtAvailabilityRepository availabilityRepository) {
+
         this.operatingHoursRepository = operatingHoursRepository;
         this.courtRepository = courtRepository;
+        this.availabilityRepository = availabilityRepository;
     }
 
     public CourtOperatingHours createOperatingHours(
@@ -67,25 +73,47 @@ public class CourtOperatingHoursService {
 
         Long courtId = getCourtId(updatedHours);
 
-        Court court = courtRepository.findById(courtId)
+        if (!existingHours.getCourt().getId().equals(courtId)) {
+            throw new IllegalArgumentException(
+                    "Operating hours cannot be reassigned to another court");
+        }
+
+        courtRepository.findById(courtId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Court not found"));
 
-        if (operatingHoursRepository.existsByCourt_IdAndIdNot(
-                courtId, id)) {
+        List<CourtAvailability> existingAvailabilities =
+                availabilityRepository.findByCourt_Id(courtId);
+
+        boolean hasOutOfHoursAvailability =
+                existingAvailabilities.stream()
+                        .anyMatch(availability ->
+                                availability.getStartTime()
+                                        .isBefore(updatedHours.getOpenTime())
+                                        || availability.getEndTime()
+                                        .isAfter(updatedHours.getCloseTime()));
+
+        if (hasOutOfHoursAvailability) {
             throw new IllegalArgumentException(
-                    "Operating hours already exist for this court");
+                    "Operating hours cannot exclude existing availability periods");
         }
 
         existingHours.setOpenTime(updatedHours.getOpenTime());
         existingHours.setCloseTime(updatedHours.getCloseTime());
-        existingHours.setCourt(court);
 
         return operatingHoursRepository.save(existingHours);
     }
 
     public void deleteOperatingHours(Long id) {
+
         CourtOperatingHours existingHours = getOperatingHoursById(id);
+
+        if (availabilityRepository.existsByCourt_Id(
+                existingHours.getCourt().getId())) {
+            throw new IllegalArgumentException(
+                    "Cannot delete operating hours while availability records exist");
+        }
+
         operatingHoursRepository.delete(existingHours);
     }
 
@@ -114,3 +142,4 @@ public class CourtOperatingHoursService {
         return operatingHours.getCourt().getId();
     }
 }
+
