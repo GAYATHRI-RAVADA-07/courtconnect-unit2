@@ -43,4 +43,6 @@ public interface MatchRepository extends JpaRepository<Match, Long>{
             @Param("status") MatchStatus status
     );
 
+    boolean existsByAvailability_Id(Long availabilityId);
+
 }
