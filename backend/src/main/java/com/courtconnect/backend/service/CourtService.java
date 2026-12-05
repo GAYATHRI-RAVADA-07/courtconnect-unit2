@@ -41,7 +41,22 @@ public class CourtService {
         return courtRepository.save(court);
     }
 
-    public List<Court> getAllCourts() {
+    public List<Court> getAllCourts(String sport, String location) {
+
+        if (sport != null && location != null) {
+            return courtRepository
+                    .findBySportContainingIgnoreCaseAndLocationContainingIgnoreCase(
+                            sport, location);
+        }
+
+        if (sport != null) {
+            return courtRepository.findBySportContainingIgnoreCase(sport);
+        }
+
+        if (location != null) {
+            return courtRepository.findByLocationContainingIgnoreCase(location);
+        }
+
         return courtRepository.findAll();
     }
 

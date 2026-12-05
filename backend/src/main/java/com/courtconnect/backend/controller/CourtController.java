@@ -25,8 +25,11 @@ public class CourtController {
     }
 
     @GetMapping
-    public List<Court> getAllCourts() {
-        return courtService.getAllCourts();
+    public List<Court> getAllCourts(
+            @RequestParam(required = false) String sport,
+            @RequestParam(required = false) String location) {
+
+        return courtService.getAllCourts(sport, location);
     }
 
     @GetMapping("/{id}")
