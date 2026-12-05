@@ -45,5 +45,6 @@ public interface MatchRepository extends JpaRepository<Match, Long>{
 
     boolean existsByAvailability_Id(Long availabilityId);
     boolean existsByAvailability_Court_Id(Long courtId);
+    boolean existsByCreatedByPlayer_Id(Long playerId);
 
 }
