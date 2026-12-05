@@ -1,32 +1,21 @@
 package com.courtconnect.backend.model;
 
-import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "court_operating_hours")
+@Table(name = "court_operating_hours",
+uniqueConstraints = {
+        @UniqueConstraint(name = "uk_court_operating_hours_court", columnNames = "court_id")
+ })
 public class CourtOperatingHours {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull(message = "Day of the week is required")
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private DayOfWeek dayOfWeek;
 
     @NotNull(message = "Opening time is required")
     @Column(nullable = false)
@@ -36,7 +25,7 @@ public class CourtOperatingHours {
     @Column(nullable = false)
     private LocalTime closeTime;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "court_id", nullable = false)
     private Court court;
 
@@ -44,8 +33,7 @@ public class CourtOperatingHours {
 
     }
 
-    public CourtOperatingHours(DayOfWeek dayOfWeek, LocalTime openTime, LocalTime closeTime, Court court){
-        this.dayOfWeek = dayOfWeek;
+    public CourtOperatingHours(LocalTime openTime, LocalTime closeTime, Court court){
         this.openTime = openTime;
         this.closeTime = closeTime;
         this.court = court;
@@ -55,13 +43,6 @@ public class CourtOperatingHours {
         return id;
     }
 
-    public DayOfWeek getDayOfWeek() {
-        return dayOfWeek;
-    }
-
-    public void setDayOfWeek(DayOfWeek dayOfWeek) {
-        this.dayOfWeek = dayOfWeek;
-    }
 
     public LocalTime getOpenTime() {
         return openTime;

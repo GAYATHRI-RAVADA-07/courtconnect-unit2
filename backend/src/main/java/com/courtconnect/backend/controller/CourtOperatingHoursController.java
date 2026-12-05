@@ -1,8 +1,11 @@
+
 package com.courtconnect.backend.controller;
 
 import com.courtconnect.backend.model.CourtOperatingHours;
-import com.courtconnect.backend.repository.CourtOperatingHoursRepository;
+import com.courtconnect.backend.service.CourtOperatingHoursService;
+
 import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,30 +13,44 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/court-operating-hours")
+@CrossOrigin("http://localhost:5173")
 public class CourtOperatingHoursController {
 
-    private final CourtOperatingHoursRepository courtOperatingHoursRepository;
+    private final CourtOperatingHoursService operatingHoursService;
 
-    public CourtOperatingHoursController(CourtOperatingHoursRepository courtOperatingHoursRepository) {
-        this.courtOperatingHoursRepository = courtOperatingHoursRepository;
+    public CourtOperatingHoursController(
+            CourtOperatingHoursService operatingHoursService) {
+        this.operatingHoursService = operatingHoursService;
     }
 
     @PostMapping
-    public CourtOperatingHours createCourtOperatingHours(
-            @Valid @RequestBody CourtOperatingHours courtOperatingHours) {
-        return courtOperatingHoursRepository.save(courtOperatingHours);
+    public CourtOperatingHours createOperatingHours(
+            @Valid @RequestBody CourtOperatingHours operatingHours) {
+        return operatingHoursService.createOperatingHours(operatingHours);
     }
 
     @GetMapping
-    public List<CourtOperatingHours> getAllCourtOperatingHours() {
-        return courtOperatingHoursRepository.findAll();
+    public List<CourtOperatingHours> getAllOperatingHours() {
+        return operatingHoursService.getAllOperatingHours();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CourtOperatingHours> getCourtOperatingHoursById(@PathVariable Long id) {
-        return courtOperatingHoursRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<CourtOperatingHours> getOperatingHoursById(
+            @PathVariable Long id) {
+        return ResponseEntity.ok(
+                operatingHoursService.getOperatingHoursById(id));
     }
 
+    @PutMapping("/{id}")
+    public CourtOperatingHours updateOperatingHours(
+            @PathVariable Long id,
+            @Valid @RequestBody CourtOperatingHours operatingHours) {
+        return operatingHoursService.updateOperatingHours(id, operatingHours);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteOperatingHours(@PathVariable Long id) {
+        operatingHoursService.deleteOperatingHours(id);
+        return ResponseEntity.noContent().build();
+    }
 }

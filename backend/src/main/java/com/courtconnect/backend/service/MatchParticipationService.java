@@ -3,6 +3,8 @@ package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.InvalidParticipationStatusException;
 import com.courtconnect.backend.exception.DuplicateParticipationException;
+import com.courtconnect.backend.exception.MatchNotOpenException;
+import com.courtconnect.backend.exception.ResourceNotFoundException;
 import com.courtconnect.backend.model.PlayerProfile;
 import com.courtconnect.backend.model.MatchStatus;
 import com.courtconnect.backend.model.MatchParticipation;
@@ -12,6 +14,7 @@ import com.courtconnect.backend.repository.MatchRepository;
 import com.courtconnect.backend.repository.MatchParticipationRepository;
 import com.courtconnect.backend.repository.PlayerProfileRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -32,15 +35,16 @@ public class MatchParticipationService {
         this.playerProfileRepository = playerProfileRepository;
     }
 
+    @Transactional
     public MatchParticipation joinMatch(Long playerId, Long matchId) {
 
         // 1. Check whether the match exists
         Match match = matchRepository.findById(matchId)
-                .orElseThrow(() -> new RuntimeException("Match not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Match not found"));
 
         // 2. Check whether the player exists
         PlayerProfile player = playerProfileRepository.findById(playerId)
-                .orElseThrow(() -> new RuntimeException("Player not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Player not found"));
 
         // 3. Check for an existing participation
         Optional<MatchParticipation> existingParticipation =
@@ -57,7 +61,7 @@ public class MatchParticipationService {
 
         // 5. Check whether the match is open
         if (match.getStatus() != MatchStatus.OPEN) {
-            throw new RuntimeException(
+            throw new MatchNotOpenException(
                     "This match is not open for joining");
         }
 
@@ -109,16 +113,17 @@ public class MatchParticipationService {
         return savedParticipation;
     }
 
+    @Transactional
     public MatchParticipation leaveMatch(Long playerId, Long matchId) {
 
         //1.Find the match
         Match match = matchRepository.findById(matchId)
-                .orElseThrow(() -> new RuntimeException("Match not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Match not found"));
 
         //2.Find the player's participation
         MatchParticipation participation = matchParticipationRepository
                 .findByPlayer_IdAndMatch_Id(playerId, matchId)
-                .orElseThrow(() -> new RuntimeException("Participation not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Participation not found"));
 
         //3. Check whether the player has already left
         if(participation.getStatus() != ParticipationStatus.JOINED) {
@@ -138,4 +143,12 @@ public class MatchParticipationService {
         return matchParticipationRepository.save(participation);
 
     }
+
+    public long getJoinedParticipantCount(Long matchId) {
+        return matchParticipationRepository.countByMatch_IdAndStatus(
+                matchId,
+                ParticipationStatus.JOINED
+        );
+    }
+
 }
