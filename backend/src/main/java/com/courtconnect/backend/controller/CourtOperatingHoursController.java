@@ -13,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/court-operating-hours")
+@CrossOrigin("http://localhost:5173")
 public class CourtOperatingHoursController {
 
     private final CourtOperatingHoursService operatingHoursService;
