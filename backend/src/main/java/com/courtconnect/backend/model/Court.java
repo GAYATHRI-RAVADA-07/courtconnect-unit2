@@ -31,6 +31,7 @@ public class Court {
     @Column(nullable = false)
     private String location;
 
+    @NotBlank(message = "Court status is required")
     @Column(nullable = false)
     private String status;
 

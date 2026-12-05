@@ -1,39 +1,63 @@
 package com.courtconnect.backend.controller;
 
 import com.courtconnect.backend.model.CourtAvailability;
-import com.courtconnect.backend.repository.CourtAvailabilityRepository;
+import com.courtconnect.backend.service.CourtAvailabilityService;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/court-availabilities")
+@CrossOrigin("http://localhost:5173")
 public class CourtAvailabilityController {
 
-    private final CourtAvailabilityRepository courtAvailabilityRepository;
+    private final CourtAvailabilityService availabilityService;
 
-    public CourtAvailabilityController(CourtAvailabilityRepository courtAvailabilityRepository) {
-        this.courtAvailabilityRepository = courtAvailabilityRepository;
+    public CourtAvailabilityController(
+            CourtAvailabilityService availabilityService) {
+        this.availabilityService = availabilityService;
     }
 
     @PostMapping
-    public CourtAvailability createCourtAvailability(@Valid @RequestBody CourtAvailability courtAvailability){
-        return courtAvailabilityRepository.save(courtAvailability);
+    public CourtAvailability createCourtAvailability(@Valid @RequestBody CourtAvailability availability){
+        return availabilityService.createAvailability(availability);
     }
 
     @GetMapping
-    public List<CourtAvailability> getAllCourtAvailabilities(){
-        return courtAvailabilityRepository.findAll();
+    public List<CourtAvailability> getAllAvailabilities(
+            @RequestParam(required = false) Long courtId,
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate date) {
+
+        return availabilityService.getAllAvailabilities(courtId, date);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CourtAvailability> getCourtAvailabilityById(@PathVariable Long id) {
-        return courtAvailabilityRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<CourtAvailability> getAvailabilityById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                availabilityService.getAvailabilityById(id));
     }
 
+    @PutMapping("/{id}")
+    public CourtAvailability updateAvailability(
+            @PathVariable Long id,
+            @Valid @RequestBody CourtAvailability availability) {
 
+        return availabilityService.updateAvailability(id, availability);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteAvailability(
+            @PathVariable Long id) {
+
+        availabilityService.deleteAvailability(id);
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -12,5 +12,7 @@ public interface MatchParticipationRepository extends JpaRepository<MatchPartici
 
     long countByMatch_IdAndStatus(
             Long matchId, ParticipationStatus status);
+
+    boolean existsByPlayer_Id(Long playerId);
 }
 
