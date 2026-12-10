@@ -1,11 +1,27 @@
 import MatchCard from "./MatchCard";
 
-function MatchList({ games, onJoinMatch }) {
+function MatchList({
+                     games,
+                     selectedAccount,
+                     onJoinMatch,
+                     onLeaveMatch,
+                     onCancelMatch,
+                     onEditMatch,
+
+                   }) {
   return (
     <div className="match-grid">
       {/* Render each match using the reusable MatchCard component */}
       {games.map((game) => (
-        <MatchCard key={game.id} match={game} onJoinMatch={onJoinMatch} />
+          <MatchCard
+              key={game.id}
+              match={game}
+              selectedAccount={selectedAccount}
+              onJoinMatch={onJoinMatch}
+              onCancelMatch={onCancelMatch}
+              onLeaveMatch={onLeaveMatch}
+              onEditMatch={onEditMatch}
+          />
       ))}
     </div>
   );

@@ -1,40 +1,74 @@
+
 import Button from "./Button";
-function MatchCard({ match, onJoinMatch }) {
-  // Set the button text based on the match's current status
-  let buttonText = "Join Match";
 
-  if (match.joined) {
-    buttonText = "Joined!";
-  } else if (match.currentPlayers >= match.maxPlayers) {
-    buttonText = "Match Full";
-  }
-  return (
-    <div className="match-card">
-      <h3>{match.sport}</h3>
+function MatchCard({
+                       match,
+                       selectedAccount,
+                       onJoinMatch,
+                       onLeaveMatch,
+                       onCancelMatch,
+                       onEditMatch,
+                   }) {
+    const isPlayer = selectedAccount.accountType === "PLAYER";
+    const isCreator = isPlayer && match.creatorId === selectedAccount.id;
 
-      <p>Location: {match.location}</p>
+    let buttonText = "Join Match";
 
-      <p>Date: {match.date}</p>
+    if (match.joined) {
+        buttonText = "Joined!";
+    } else if (match.currentPlayers >= match.maxPlayers) {
+        buttonText = "Match Full";
+    }
 
-      <p>Time: {match.time}</p>
+    return (
+        <div className="match-card">
+            <h3>{match.sport}</h3>
 
-      <p>Skill Level: {match.skillLevel}</p>
+            <p>Location: {match.location}</p>
+            <p>Date: {match.date}</p>
+            <p>Time: {match.time}</p>
+            <p>Skill Level: {match.skillLevel}</p>
+            <p>Players: {match.currentPlayers} / {match.maxPlayers}</p>
+            <p>Organizer: {match.organizer}</p>
 
-      <p>
-        Players: {match.currentPlayers} / {match.maxPlayers}
-      </p>
+            {isPlayer ? (
+                <>
+                    {isCreator && (
+                        <Button
+                            className="button-full"
+                            onClick={() => onEditMatch(match)}
+                        >
+                            Edit Match
+                        </Button>
+                    )}
 
-      <p>Organizer: {match.organizer}</p>
-
-      <Button
-        className="button-full"
-        onClick={() => onJoinMatch(match.id)}
-        disabled={match.joined || match.currentPlayers >= match.maxPlayers}
-      >
-        {buttonText}
-      </Button>
-    </div>
-  );
+                    {match.joined ? (
+                        <Button
+                            className="button-full"
+                            onClick={() => onLeaveMatch(match.id)}
+                        >
+                            Leave Match
+                        </Button>
+                    ) : (
+                        <Button
+                            className="button-full"
+                            onClick={() => onJoinMatch(match.id)}
+                            disabled={match.currentPlayers >= match.maxPlayers}
+                        >
+                            {buttonText}
+                        </Button>
+                    )}
+                </>
+            ) : (
+                <Button
+                    className="button-full"
+                    onClick={() => onCancelMatch(match.id)}
+                >
+                    Cancel Match
+                </Button>
+            )}
+        </div>
+    );
 }
 
 export default MatchCard;

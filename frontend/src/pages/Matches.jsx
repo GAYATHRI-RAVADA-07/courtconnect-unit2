@@ -1,14 +1,19 @@
 import { useState, useEffect } from "react";
 import MatchList from "../components/MatchList";
 import CreateMatchForm from "../components/CreateMatchForm";
+import EditMatchForm from "../components/EditMatchForm";
 import { matches as initialMatches } from "../mockdata/matches";
 import Button from "../components/Button";
 
-function Matches() {
+function Matches({ selectedAccount }) {
   // Store matches, search/filter values, and form visibility
   const [matches, setMatches] = useState([]);
+  const [matchToEdit, setMatchToEdit] = useState(null);
+  const [updateMessage, setUpdateMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [matchToCancel, setMatchToCancel] = useState(null);
+
     useEffect(() => {
         Promise.all([
             fetch("http://localhost:8080/api/matches"),
@@ -34,18 +39,27 @@ function Matches() {
 
                         return {
                             id: match.id,
+                            status: match.status,
                             sport: match.sport,
                             skillLevel: match.skillLevel,
                             maxPlayers: match.maxPlayers,
+                            description: match.description,
+                            startTime: match.startTime,
+                            endTime: match.endTime,
+                            availabilityId: match.availability?.id,
+                            creatorId: match.createdByPlayer?.id,
                             location:
                                 match.availability?.court?.location ?? "Location unavailable",
                             date: match.availability?.availabilityDate,
                             time: `${match.startTime} - ${match.endTime}`,
                             organizer: match.createdByPlayer?.name ?? "Unknown Player",
                             currentPlayers: joinedParticipations.length,
-                            joined: joinedParticipations.some(
-                                (participation) => participation.player?.id === 1,
-                            ),
+                            joined:
+                                selectedAccount.accountType === "PLAYER" &&
+                                joinedParticipations.some(
+                                    (participation) =>
+                                        participation.player?.id === selectedAccount.id,
+                                ),
                         };
                     }),
                 );
@@ -56,7 +70,7 @@ function Matches() {
                 setError(error.message);
                 setLoading(false);
             });
-    }, []);
+    }, [selectedAccount]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [skillFilter, setSkillFilter] = useState("");
@@ -79,25 +93,168 @@ function Matches() {
 
   const matchesDate = game.date >= today;
 
-  return matchesSearch && matchesSkill && matchesDate;
+  const matchesStatus = game.status !== "CANCELLED";
+
+  return matchesSearch && matchesSkill && matchesDate && matchesStatus;
 });
 
    // Increase the player count when a user joins an available match
-  function handleJoinMatch(matchId) {
-    setMatches((currentMatches) =>
-      currentMatches.map((match) => {
-        if (match.id === matchId && match.currentPlayers < match.maxPlayers) {
-          return {
-            ...match,
-            currentPlayers: match.currentPlayers + 1,
-            joined: true,
-          };
+    async function handleJoinMatch(matchId) {
+        if (selectedAccount.accountType !== "PLAYER") {
+            return;
         }
 
-        return match;
-      }),
-    );
-  }
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/match-participations/join?playerId=${selectedAccount.id}&matchId=${matchId}`,
+                {
+                    method: "POST",
+                }
+            );
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || "Failed to join match");
+            }
+
+            setMatches((currentMatches) =>
+                currentMatches.map((match) =>
+                    match.id === matchId
+                        ? {
+                            ...match,
+                            currentPlayers: match.currentPlayers + 1,
+                            joined: true,
+                        }
+                        : match
+                )
+            );
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    async function handleLeaveMatch(matchId) {
+        if (selectedAccount.accountType !== "PLAYER") {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/match-participations/leave?playerId=${selectedAccount.id}&matchId=${matchId}`,
+                {
+                    method: "DELETE",
+                }
+            );
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || "Failed to leave match");
+            }
+
+            setMatches((currentMatches) =>
+                currentMatches.map((match) =>
+                    match.id === matchId
+                        ? {
+                            ...match,
+                            currentPlayers: Math.max(0, match.currentPlayers - 1),
+                            joined: false,
+                        }
+                        : match
+                )
+            );
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    function handleCancelMatch(matchId) {
+        setMatchToCancel(matchId);
+    }
+
+    const handleEditMatch = (match) => {
+        setMatchToEdit(match);
+    };
+
+    const handleUpdateMatch = async (updatedFields) => {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/matches/${matchToEdit.id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        sport: matchToEdit.sport,
+                        status: matchToEdit.status,
+                        skillLevel: updatedFields.skillLevel,
+                        maxPlayers: Number(updatedFields.maxPlayers),
+                        description: updatedFields.description,
+                        startTime: updatedFields.startTime,
+                        endTime: updatedFields.endTime,
+                    }),
+                }
+            );
+
+            if (!response.ok) {
+                const errorData = await response.json();
+
+                throw new Error(
+                    errorData.message ||
+                    errorData.status ||
+                    errorData.error ||
+                    JSON.stringify(errorData)
+                );
+            }
+
+            setMatches((previousMatches) =>
+                previousMatches.map((match) =>
+                    match.id === matchToEdit.id
+                        ? {
+                            ...match,
+                            ...updatedFields,
+                            maxPlayers: Number(updatedFields.maxPlayers),
+                            time: `${updatedFields.startTime} - ${updatedFields.endTime}`,
+                        }
+                        : match
+                )
+            );
+
+            setMatchToEdit(null);
+            setUpdateMessage("Match updated successfully!");
+        } catch (error) {
+            setUpdateMessage(error.message);
+        }
+    };
+
+    async function confirmCancelMatch() {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/matches/${matchToCancel}`,
+                {
+                    method: "DELETE",
+                }
+            );
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(
+                    errorData.message ||
+                    errorData.error ||
+                    errorData.status ||
+                    "Failed to cancel match"
+                );
+            }
+
+            setMatches((currentMatches) =>
+                currentMatches.filter((match) => match.id !== matchToCancel)
+            );
+
+            setMatchToCancel(null);
+        } catch (error) {
+            alert(error.message);
+        }
+    }
 
   return (
     <main className="matches-page">
@@ -129,16 +286,21 @@ function Matches() {
           </select>
         </div>
 
-        <Button
-          onClick={() => setShowCreateForm(!showCreateForm)}
-        >
-          {showCreateForm ? "Cancel" : "Create Match"}
-        </Button>
+          {selectedAccount.accountType === "PLAYER" && (
+              <Button
+                  onClick={() => setShowCreateForm(!showCreateForm)}
+              >
+                  {showCreateForm ? "Cancel" : "Create Match"}
+              </Button>
+          )}
       </div>
 
-      {showCreateForm && (
-        <CreateMatchForm onCreateMatch={handleCreateMatchForm} />
-      )}
+        {showCreateForm && selectedAccount.accountType === "PLAYER" && (
+            <CreateMatchForm
+                selectedAccount={selectedAccount}
+                onCreateMatch={handleCreateMatchForm}
+            />
+        )}
 
       <section className="matches-list-section">
         <h2>Available Matches</h2>
@@ -152,10 +314,56 @@ function Matches() {
               No matches found. Try a different search or skill level.
             </p>
         ) : (
-            <MatchList games={filteredMatches} onJoinMatch={handleJoinMatch} />
+            <MatchList
+                games={filteredMatches}
+                selectedAccount={selectedAccount}
+                onJoinMatch={handleJoinMatch}
+                onCancelMatch={handleCancelMatch}
+                onLeaveMatch={handleLeaveMatch}
+                onEditMatch={handleEditMatch}
+            />
         )}
 
+          {matchToEdit && (
+              <EditMatchForm
+                  match={matchToEdit}
+                  onSave={handleUpdateMatch}
+                  onCancel={() => setMatchToEdit(null)}
+              />
+          )}
+
       </section>
+        {updateMessage && (
+            <div className="modal-overlay">
+                <div className="modal">
+                    <h2>
+                        {updateMessage === "Match updated successfully!"
+                            ? "Success"
+                            : "Update Error"}
+                    </h2>
+
+                    <p>{updateMessage}</p>
+
+                    <Button onClick={() => setUpdateMessage("")}>
+                        Close
+                    </Button>
+                </div>
+            </div>
+        )}
+
+        {matchToCancel !== null && (
+            <div className="cancel-confirmation">
+                <p>Are you sure you want to cancel this match?</p>
+
+                <Button onClick={confirmCancelMatch}>
+                    Yes, Cancel Match
+                </Button>
+
+                <Button onClick={() => setMatchToCancel(null)}>
+                    No, Go Back
+                </Button>
+            </div>
+        )}
     </main>
   );
 }
