@@ -3,7 +3,6 @@ package com.courtconnect.backend.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
-
 @Entity
 @Table(name = "player_profiles")
 public class PlayerProfile {
@@ -31,7 +30,12 @@ public class PlayerProfile {
     public PlayerProfile() {
     }
 
-    public PlayerProfile(String name, String skillLevel, String phone, String aboutMe, User user) {
+    public PlayerProfile(
+            String name,
+            String skillLevel,
+            String phone,
+            String aboutMe,
+            User user) {
         this.name = name;
         this.skillLevel = skillLevel;
         this.phone = phone;
@@ -39,12 +43,13 @@ public class PlayerProfile {
         this.user = user;
     }
 
-
     public Long getId() {
         return id;
     }
 
-    public  String getName(){ return  name;}
+    public String getName() {
+        return name;
+    }
 
     public void setName(String name) {
         this.name = name;
@@ -74,7 +79,7 @@ public class PlayerProfile {
         this.aboutMe = aboutMe;
     }
 
-    public User getUser(){
+    public User getUser() {
         return user;
     }
 

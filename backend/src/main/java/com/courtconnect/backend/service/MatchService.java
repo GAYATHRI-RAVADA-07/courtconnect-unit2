@@ -51,7 +51,8 @@ public class MatchService {
         }
 
         if (match.getStartTime() == null || match.getEndTime() == null) {
-            throw new IllegalArgumentException("Match start and end times are required");
+            throw new IllegalArgumentException(
+                    "Match start and end times are required");
         }
 
         PlayerProfile player = playerProfileRepository
@@ -62,10 +63,12 @@ public class MatchService {
         CourtAvailability availability = courtAvailabilityRepository
                 .findById(match.getAvailability().getId())
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Court availability not found"));
+                        new ResourceNotFoundException(
+                                "Court availability not found"));
 
         if (availability.getStatus() != AvailabilityStatus.AVAILABLE) {
-            throw new IllegalArgumentException("Court availability is not available");
+            throw new IllegalArgumentException(
+                    "Court availability is not available");
         }
 
         if (!match.getStartTime().isBefore(match.getEndTime())) {
@@ -79,14 +82,13 @@ public class MatchService {
                     "Match time must be within court availability");
         }
 
-        List<Match> overlappingMatches = matchRepository.findOverlappingMatches(
-                availability.getCourt().getId(),
-                availability.getAvailabilityDate(),
-                match.getStartTime(),
-                match.getEndTime()
-        );
-
-
+        List<Match> overlappingMatches =
+                matchRepository.findOverlappingMatches(
+                        availability.getCourt().getId(),
+                        availability.getAvailabilityDate(),
+                        match.getStartTime(),
+                        match.getEndTime()
+                );
 
         if (!overlappingMatches.isEmpty()) {
             throw new MatchTimeConflictException(
@@ -131,7 +133,8 @@ public class MatchService {
                         new ResourceNotFoundException("Match not found"));
 
         if (existingMatch.getStatus() == MatchStatus.CANCELLED) {
-            throw new IllegalArgumentException("Cannot update a cancelled match");
+            throw new IllegalArgumentException(
+                    "Cannot update a cancelled match");
         }
 
         long joinedPlayers =
@@ -145,7 +148,8 @@ public class MatchService {
 
         if (updatedMatch.getStartTime() == null
                 || updatedMatch.getEndTime() == null
-                || !updatedMatch.getStartTime().isBefore(updatedMatch.getEndTime())) {
+                || !updatedMatch.getStartTime()
+                .isBefore(updatedMatch.getEndTime())) {
             throw new IllegalArgumentException("Invalid match time");
         }
 
@@ -157,12 +161,13 @@ public class MatchService {
                     "Match time must be within court availability");
         }
 
-        List<Match> overlappingMatches = matchRepository.findOverlappingMatches(
-                availability.getCourt().getId(),
-                availability.getAvailabilityDate(),
-                updatedMatch.getStartTime(),
-                updatedMatch.getEndTime()
-        );
+        List<Match> overlappingMatches =
+                matchRepository.findOverlappingMatches(
+                        availability.getCourt().getId(),
+                        availability.getAvailabilityDate(),
+                        updatedMatch.getStartTime(),
+                        updatedMatch.getEndTime()
+                );
 
         boolean hasConflict = overlappingMatches.stream()
                 .anyMatch(match -> !match.getId().equals(matchId));
@@ -194,3 +199,4 @@ public class MatchService {
         matchRepository.save(match);
     }
 }
+

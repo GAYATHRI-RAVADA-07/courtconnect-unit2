@@ -40,8 +40,8 @@ function Matches() {
                             location:
                                 match.availability?.court?.location ?? "Location unavailable",
                             date: match.availability?.availabilityDate,
-                            time: match.availability?.startTime,
-                            organizer: "CourtConnect Player",
+                            time: `${match.startTime} - ${match.endTime}`,
+                            organizer: match.createdByPlayer?.name ?? "Unknown Player",
                             currentPlayers: joinedParticipations.length,
                             joined: joinedParticipations.some(
                                 (participation) => participation.player?.id === 1,
@@ -161,3 +161,5 @@ function Matches() {
 }
 
 export default Matches;
+
+
