@@ -65,6 +65,7 @@ public class MatchService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 "Court availability not found"));
+        validateSportMatchesCourt(match.getSport(), availability);
 
         if (availability.getStatus() != AvailabilityStatus.AVAILABLE) {
             throw new IllegalArgumentException(
@@ -154,6 +155,7 @@ public class MatchService {
         }
 
         CourtAvailability availability = existingMatch.getAvailability();
+        validateSportMatchesCourt(updatedMatch.getSport(), availability);
 
         if (updatedMatch.getStartTime().isBefore(availability.getStartTime())
                 || updatedMatch.getEndTime().isAfter(availability.getEndTime())) {
@@ -197,6 +199,21 @@ public class MatchService {
         match.setStatus(MatchStatus.CANCELLED);
 
         matchRepository.save(match);
+    }
+
+    private void validateSportMatchesCourt(
+            String matchSport,
+            CourtAvailability availability) {
+
+        String courtSport = availability.getCourt().getSport();
+
+        if (matchSport == null
+                || courtSport == null
+                || !matchSport.trim().equalsIgnoreCase(courtSport.trim())) {
+
+            throw new IllegalArgumentException(
+                    "Match sport must match the court sport");
+        }
     }
 }
 
