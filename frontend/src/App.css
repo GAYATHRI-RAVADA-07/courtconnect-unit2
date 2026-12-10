@@ -824,3 +824,84 @@
   margin: 0;
   font-size: 0.9rem;
 }
+
+.availability-section {
+  margin: 20px 0;
+}
+
+.availability-bar {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  background-color: #d9f2df;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.available-background {
+  position: absolute;
+  inset: 0;
+  background-color: #d9f2df;
+}
+
+.booked-section {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-color: #e57373;
+}
+
+.availability-legend {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.availability-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.available-color {
+  background-color: #d9f2df;
+}
+
+.booked-color {
+  background-color: #e57373;
+}
+
+.availability-time-labels {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #333;
+}
+
+.availability-time-labels span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.availability-time-labels span:first-child {
+  left: 0;
+  transform: none;
+}
+
+.availability-time-labels .availability-end-label {
+  right: 0;
+  left: auto;
+  transform: none;
+}
