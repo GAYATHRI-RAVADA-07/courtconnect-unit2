@@ -1,4 +1,6 @@
 import heroImage from "../assets/hero.png";
+import "./Home.css";
+
 function Home() {
   return (
     <main className="home-page">

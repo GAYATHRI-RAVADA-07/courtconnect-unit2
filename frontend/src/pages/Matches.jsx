@@ -4,6 +4,7 @@ import CreateMatchForm from "../components/CreateMatchForm";
 import EditMatchForm from "../components/EditMatchForm";
 import { matches as initialMatches } from "../mockdata/matches";
 import Button from "../components/Button";
+import "./Matches.css";
 
 function Matches({ selectedAccount }) {
   // Store matches, search/filter values, and form visibility
