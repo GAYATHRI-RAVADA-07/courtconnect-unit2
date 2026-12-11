@@ -1,0 +1,139 @@
+.create-match-form {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(32, 41, 35, 0.05);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.create-match-form h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.create-match-form label {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.create-match-form input,
+.create-match-form select,
+.create-match-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.create-match-form input:focus,
+.create-match-form select:focus,
+.create-match-form textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.create-match-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+@media (max-width: 600px) {
+    .create-match-form {
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+    }
+}
+
+
+.availability-section {
+    margin: 20px 0;
+}
+
+.availability-bar {
+    position: relative;
+    width: 100%;
+    height: 32px;
+    background-color: #e5f0e8;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.available-background {
+    position: absolute;
+    inset: 0;
+    background-color: #e5f0e8;
+}
+
+.booked-section {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background-color: #d98b8b;
+}
+
+.availability-legend {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.availability-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.available-color {
+    background-color: #e5f0e8;
+}
+
+.booked-color {
+    background-color: #d98b8b;
+}
+
+.availability-time-labels {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.availability-time-labels span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.availability-time-labels span:first-child {
+    left: 0;
+    transform: none;
+}
+
+.availability-time-labels .availability-end-label {
+    right: 0;
+    left: auto;
+    transform: none;
+}

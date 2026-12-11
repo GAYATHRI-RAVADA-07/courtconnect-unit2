@@ -1,4 +1,4 @@
-
+import "./EditMatchForm.css";
 import { useState } from "react";
 import Button from "./Button";
 
@@ -42,7 +42,7 @@ function EditMatchForm({ match, onSave, onCancel }) {
     }
 
     return (
-        <form className="create-match-form" onSubmit={handleSubmit}>
+        <form className="edit-match-form" onSubmit={handleSubmit}>
             <h2>Edit Match</h2>
 
             <p>Sport: {match.sport}</p>

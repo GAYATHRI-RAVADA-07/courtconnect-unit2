@@ -1,4 +1,7 @@
 import MatchCard from "./MatchCard";
+import "./MatchList.css";
+
+
 
 function MatchList({
                      games,

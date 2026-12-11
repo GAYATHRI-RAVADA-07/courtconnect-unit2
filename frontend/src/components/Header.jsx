@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import "./Header.css";
 
 function Header({ selectedAccount, onAccountChange }) {
     const testAccounts = [
         { id: 1, name: "Sarah", accountType: "PLAYER"},
         { id: 4, name: "Alex", accountType: "PLAYER"},
-        { id: 1, name: "Test Facility Manager", accountType: "FACILITY_MANAGER"},
+        { id: 2, name: "Test Facility Manager", accountType: "FACILITY_MANAGER"},
     ];
 
     function handleAccountChange(event) {

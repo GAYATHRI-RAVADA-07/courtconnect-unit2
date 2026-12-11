@@ -1,4 +1,5 @@
 import CourtCard from "./CourtCard";
+import "./CourtList.css";
 
 function CourtList({ courts }) {
   return (
