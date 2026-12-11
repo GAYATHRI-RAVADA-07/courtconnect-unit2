@@ -10,7 +10,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -18,6 +17,8 @@ import jakarta.persistence.PrePersist;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Min;
+import java.time.LocalTime;
+
 
 
 @Entity
@@ -70,13 +71,18 @@ public class Match {
     public Match() {
     }
 
-    public Match(String sport, String skillLevel, Integer maxPlayers, String description,
-                 MatchStatus status, PlayerProfile createdByPlayer, CourtAvailability availability) {
+    public Match(String sport, String skillLevel, Integer maxPlayers,
+                 String description, MatchStatus status,
+                 LocalTime startTime, LocalTime endTime,
+                 PlayerProfile createdByPlayer, CourtAvailability availability) {
+
         this.sport = sport;
         this.skillLevel = skillLevel;
         this.maxPlayers = maxPlayers;
         this.description = description;
         this.status = status;
+        this.startTime = startTime;
+        this.endTime = endTime;
         this.createdByPlayer = createdByPlayer;
         this.availability = availability;
     }

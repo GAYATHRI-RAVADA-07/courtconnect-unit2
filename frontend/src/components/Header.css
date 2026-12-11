@@ -1,0 +1,66 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.1rem 5%;
+    background-color: #101e35;
+    border-bottom: 3px solid #155eef;
+    box-shadow: 0 4px 14px rgba(16, 30, 53, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.navigation a {
+    color: #e4ebf7;
+    font-size: 1rem;
+    font-weight: 650;
+    transition: color 0.2s ease;
+}
+
+.navigation a:hover {
+    color: #70a5ff;
+}
+
+.test-account-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.test-account-selector label {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.test-account-selector select {
+    padding: 0.6rem 0.85rem;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #101e35;
+    font-size: 0.9rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.test-account-selector select:focus {
+    border-color: #70a5ff;
+}

@@ -1,0 +1,42 @@
+.courts-page {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.courts-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.courts-header h1 {
+    margin: 0 0 0.5rem;
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.courts-header p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 1.05rem;
+}
+
+.status-msg {
+    color: var(--text-light);
+    font-size: 1.05rem;
+}
+
+.status-msg.error {
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.court-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}

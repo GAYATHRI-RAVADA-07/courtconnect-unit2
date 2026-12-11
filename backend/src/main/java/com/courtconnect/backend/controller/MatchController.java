@@ -16,6 +16,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "http://localhost:5174"
+})
 @RequestMapping("/api/matches")
 public class MatchController {
 
