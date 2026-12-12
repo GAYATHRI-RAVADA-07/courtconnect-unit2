@@ -162,9 +162,10 @@ function CourtCard({ court, onEditCourt }) {
                     <p className="form-success">{hoursMessage}</p>
                 )}
 
-                {!loadingHours && (
+                {onEditCourt && !loadingHours && (
                     <button
                         type="button"
+                        className="btn-primary"
                         onClick={handleOpenHoursForm}
                     >
                         {operatingHours
@@ -173,7 +174,7 @@ function CourtCard({ court, onEditCourt }) {
                     </button>
                 )}
 
-                {showHoursForm && (
+                {onEditCourt && showHoursForm && (
                     <form
                         className="operating-hours-form"
                         onSubmit={handleSaveHours}
@@ -198,12 +199,13 @@ function CourtCard({ court, onEditCourt }) {
                             <p className="form-error">{hoursError}</p>
                         )}
 
-                        <button type="submit" disabled={savingHours}>
+                        <button type="submit" className="btn-primary" disabled={savingHours}>
                             {savingHours ? "Saving..." : "Save Hours"}
                         </button>
 
                         <button
                             type="button"
+                            className="btn-secondary"
                             onClick={() => {
                                 setShowHoursForm(false);
                                 setHoursError("");
@@ -215,11 +217,15 @@ function CourtCard({ court, onEditCourt }) {
                 )}
             </div>
 
-            <CourtAvailabilityManager court={court} />
+            <CourtAvailabilityManager
+                court={court}
+                canManage={Boolean(onEditCourt)}
+            />
 
             {onEditCourt && (
                 <button
                     type="button"
+                    className="btn-edit-court"
                     onClick={() => onEditCourt(court)}
                 >
                     Edit Court

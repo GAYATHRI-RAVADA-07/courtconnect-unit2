@@ -66,3 +66,41 @@
     margin: 0 0 0.5rem;
     font-size: 1rem;
 }
+
+/* Improve availability layout inside court cards */
+
+.availability-section > button {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.availability-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.availability-item > div:first-child {
+    min-width: 0;
+}
+
+.availability-item > strong,
+.availability-item p {
+    overflow-wrap: anywhere;
+}
+
+.availability-status {
+    grid-column: 2;
+    justify-self: end;
+}
+
+.availability-item button {
+    min-width: 65px;
+}
+
+@media (max-width: 700px) {
+    .availability-item {
+        grid-template-columns: 1fr 1fr;
+    }
+}

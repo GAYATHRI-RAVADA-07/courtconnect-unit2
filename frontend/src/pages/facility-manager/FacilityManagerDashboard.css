@@ -1,7 +1,9 @@
 .manager-dashboard {
-    max-width: 1200px;
+    width: 100%;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 4rem 2rem;
+    box-sizing: border-box;
 }
 
 .manager-dashboard h1 {
@@ -20,6 +22,15 @@
 .manager-courts-section h2 {
     margin-bottom: 1rem;
     color: var(--text);
+}
+
+.manager-section-header .btn-primary {
+    min-width: 130px;
+}
+
+.add-court-form .btn-primary {
+    width: 100%;
+    margin-top: 0.75rem;
 }
 
 @media (max-width: 600px) {

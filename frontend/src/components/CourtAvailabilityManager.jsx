@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./CourtAvailabilityManager.css";
 
-function CourtAvailabilityManager({ court }) {
+function CourtAvailabilityManager({ court, canManage = false }) {
 
     const [availabilities, setAvailabilities] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -177,22 +177,26 @@ function CourtAvailabilityManager({ court }) {
         <div className="availability-section">
             <h4>Court Availability</h4>
 
-            <button
-                type="button"
-                onClick={() => {
-                    setMessage("");
-                    setError("");
-                    setAvailabilityDate("");
-                    setStartTime("");
-                    setEndTime("");
-                    setEditingAvailability(null);
-                    setShowForm(true);
-                }}
-            >
-                Add Availability
-            </button>
+            {canManage && (
+                <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => {
+                        setMessage("");
+                        setError("");
+                        setAvailabilityDate("");
+                        setStartTime("");
+                        setEndTime("");
+                        setEditingAvailability(null);
+                        setShowForm(true);
+                    }}
+                >
+                    Add Availability
+                </button>
+            )}
 
-            {showForm && (
+
+            {canManage && showForm && (
                 <form
                     className="availability-form"
                     onSubmit={handleSaveAvailability}
@@ -229,7 +233,7 @@ function CourtAvailabilityManager({ court }) {
 
                     {error && <p className="form-error">{error}</p>}
 
-                    <button type="submit" disabled={saving}>
+                    <button type="submit" className="btn-primary"  disabled={saving}>
                         {saving
                             ? "Saving..."
                             : editingAvailability
@@ -239,6 +243,7 @@ function CourtAvailabilityManager({ court }) {
 
                     <button
                         type="button"
+                        className="btn-secondary"
                         onClick={() => {
                             setEditingAvailability(null);
                             setShowForm(false);
@@ -274,19 +279,25 @@ function CourtAvailabilityManager({ court }) {
                                 {slot.status}
                             </span>
 
-                            <button
-                                type="button"
-                                onClick={() => handleEditAvailability(slot)}
-                            >
-                                Edit
-                            </button>
+                            {canManage && (
+                                <>
+                                    <button
+                                        type="button"
+                                        className="btn-edit"
+                                        onClick={() => handleEditAvailability(slot)}
+                                    >
+                                        Edit
+                                    </button>
 
-                            <button
-                                type="button"
-                                onClick={() => handleDeleteAvailability(slot)}
-                            >
-                                Delete
-                            </button>
+                                    <button
+                                        type="button"
+                                        className="btn-delete"
+                                        onClick={() => handleDeleteAvailability(slot)}
+                                    >
+                                        Delete
+                                    </button>
+                                </>
+                            )}
                         </div>
                     ))}
                 </div>

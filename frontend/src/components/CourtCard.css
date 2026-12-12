@@ -154,3 +154,83 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Dashboard button styles */
+
+.btn-primary,
+.btn-secondary,
+.btn-edit,
+.btn-delete,
+.btn-edit-court {
+    padding: 0.65rem 1rem;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Primary action */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #174fc4;
+    transform: translateY(-1px);
+}
+
+/* Secondary action */
+.btn-secondary {
+    background-color: #f1f3f5;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background-color: #e2e6ea;
+}
+
+/* Edit availability */
+.btn-edit {
+    background-color: #eaf1ff;
+    color: var(--primary);
+    border: 1px solid #cbdcff;
+}
+
+.btn-edit:hover {
+    background-color: #dce8ff;
+}
+
+/* Delete availability */
+.btn-delete {
+    background-color: #fff0f0;
+    color: #c62828;
+    border: 1px solid #f5c2c2;
+}
+
+.btn-delete:hover {
+    background-color: #ffe0e0;
+}
+
+/* Edit Court */
+.btn-edit-court {
+    width: 100%;
+    margin-top: 1.5rem;
+    background-color: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.btn-edit-court:hover {
+    background-color: #174fc4;
+    transform: translateY(-1px);
+}
+
+/* Disabled buttons */
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

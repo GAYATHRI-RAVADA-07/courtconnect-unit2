@@ -140,6 +140,7 @@ function FacilityManagerDashboard({ selectedAccount }) {
 
                     <button
                         type="button"
+                        className="btn-primary"
                         onClick={() => {
                             setShowCourtForm(!showCourtForm);
                             setEditingCourt(null);
@@ -190,7 +191,7 @@ function FacilityManagerDashboard({ selectedAccount }) {
                             required
                         />
 
-                        <button type="submit">
+                        <button type="submit" className="btn-primary">
                             {editingCourt ? "Update Court" : "Save Court"}
                         </button>
                     </form>
