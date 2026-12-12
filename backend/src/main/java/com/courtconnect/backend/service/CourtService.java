@@ -60,6 +60,10 @@ public class CourtService {
         return courtRepository.findAll();
     }
 
+    public List<Court> getCourtsByFacilityManager(Long facilityManagerId) {
+        return courtRepository.findByFacilityManager_Id(facilityManagerId);
+    }
+
     public Court getCourtById(Long id) {
         return courtRepository.findById(id)
                 .orElseThrow(() ->
