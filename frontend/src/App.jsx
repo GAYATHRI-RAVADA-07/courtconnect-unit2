@@ -8,6 +8,7 @@ import Matches from "./pages/Matches";
 import Profile from "./pages/Profile";
 import "./App.css";
 import Footer from "./components/Footer";
+import FacilityManagerDashboard from "./pages/facility-manager/FacilityManagerDashboard";
 
 function App() {
     const [selectedAccount, setSelectedAccount] = useState({
@@ -38,6 +39,14 @@ function App() {
             path="/profile"
             element={<Profile selectedAccount={selectedAccount}/>}
         />
+
+        <Route
+            path = "/dashboard"
+            element={
+                <FacilityManagerDashboard selectedAccount={selectedAccount}/>
+            }
+        />
+
       </Routes>
 
       <Footer />
