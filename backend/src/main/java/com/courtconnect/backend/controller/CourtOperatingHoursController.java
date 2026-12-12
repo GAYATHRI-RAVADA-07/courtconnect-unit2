@@ -41,6 +41,13 @@ public class CourtOperatingHoursController {
                 operatingHoursService.getOperatingHoursById(id));
     }
 
+    @GetMapping("/court/{courtId}")
+    public ResponseEntity<CourtOperatingHours> getOperatingHoursByCourt(
+            @PathVariable Long courtId) {
+        return ResponseEntity.ok(
+                operatingHoursService.getOperatingHoursByCourt(courtId));
+    }
+
     @PutMapping("/{id}")
     public CourtOperatingHours updateOperatingHours(
             @PathVariable Long id,

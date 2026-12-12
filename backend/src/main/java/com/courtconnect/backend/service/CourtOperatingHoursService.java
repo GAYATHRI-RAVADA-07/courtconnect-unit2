@@ -63,6 +63,13 @@ public class CourtOperatingHoursService {
                                 "Operating hours not found"));
     }
 
+    public CourtOperatingHours getOperatingHoursByCourt(Long courtId) {
+        return operatingHoursRepository.findByCourt_Id(courtId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Operating hours not found for this court"));
+    }
+
     @Transactional
     public CourtOperatingHours updateOperatingHours(
             Long id, CourtOperatingHours updatedHours) {
