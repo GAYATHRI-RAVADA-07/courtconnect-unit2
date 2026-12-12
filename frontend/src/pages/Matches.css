@@ -68,6 +68,29 @@
     margin-bottom: 1.5rem;
 }
 
+
+.cancel-confirmation {
+    padding: 1.25rem;
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+}
+
+.cancel-confirmation p {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.cancel-confirmation-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+
 @media (max-width: 900px) {
     .matches-page {
         padding: 3rem 1.5rem;
