@@ -1,0 +1,71 @@
+.manager-dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.manager-dashboard h1 {
+    margin-bottom: 0.75rem;
+    color: var(--text);
+    text-align: center;
+}
+
+.manager-dashboard > p {
+    margin-bottom: 2.5rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.manager-courts-section h2 {
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+@media (max-width: 600px) {
+    .manager-dashboard {
+        padding: 2.5rem 1rem;
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .manager-dashboard {
+        padding: 3rem 1.5rem;
+    }
+
+    .manager-dashboard > p {
+        font-size: 1rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .manager-dashboard {
+        padding: 2rem 1rem;
+    }
+
+    .manager-dashboard h1 {
+        font-size: 1.7rem;
+    }
+
+    .manager-dashboard > p {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    .manager-courts-section h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 400px) {
+    .manager-dashboard {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .manager-dashboard h1 {
+        font-size: 1.5rem;
+    }
+}

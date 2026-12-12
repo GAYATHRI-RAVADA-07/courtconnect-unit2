@@ -1,6 +1,6 @@
 import "./CourtCard.css";
 
-function CourtCard({ court }) {
+function CourtCard({ court, onEditCourt }) {
     const isActive = court.status === "ACTIVE";
 
     return (
@@ -23,6 +23,16 @@ function CourtCard({ court }) {
                     <span className="detail-value">{court.location}</span>
                 </div>
             </div>
+
+            {onEditCourt && (
+                <button
+                    type="button"
+                    onClick={() => onEditCourt(court)}
+                >
+                    Edit Court
+                </button>
+            )}
+
         </div>
     );
 }
