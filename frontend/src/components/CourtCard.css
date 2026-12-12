@@ -98,3 +98,59 @@
     font-weight: 600;
     text-align: right;
 }
+
+
+/* Operating Hours */
+
+.operating-hours-section {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.operating-hours-section h4 {
+    margin: 0 0 0.75rem;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.operating-hours-section p {
+    margin: 0.5rem 0 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.operating-hours-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.operating-hours-form label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.operating-hours-form input {
+    padding: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.operating-hours-section button,
+.operating-hours-form button {
+    margin-top: 0.5rem;
+}
+
+.form-success {
+    color: var(--success) !important;
+    font-size: 0.9rem;
+}
+
+.operating-hours-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
