@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./CourtCard.css";
+import CourtAvailabilityManager from "./CourtAvailabilityManager";
 
 function CourtCard({ court, onEditCourt }) {
     const isActive = court.status === "ACTIVE";
@@ -213,6 +214,8 @@ function CourtCard({ court, onEditCourt }) {
                     </form>
                 )}
             </div>
+
+            <CourtAvailabilityManager court={court} />
 
             {onEditCourt && (
                 <button

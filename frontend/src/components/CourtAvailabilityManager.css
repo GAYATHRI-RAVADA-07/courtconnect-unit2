@@ -1,0 +1,68 @@
+.availability-section {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.availability-section h4 {
+    margin-bottom: 1rem;
+}
+
+.availability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.availability-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.availability-item p {
+    margin: 0.35rem 0 0;
+    color: var(--text-light);
+}
+
+.availability-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.availability-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.availability-form label {
+    font-weight: 600;
+}
+
+.availability-form input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.availability-form button {
+    margin-top: 0.4rem;
+}
+
+.availability-form h5 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
