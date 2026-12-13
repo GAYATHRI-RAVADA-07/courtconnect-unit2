@@ -25,6 +25,7 @@ public class UserService {
         this.facilityManagerProfileRepository = facilityManagerProfileRepository;
     }
 
+    // Prevent creating multiple accounts with the same email address.
     public User createUser(User user) {
         if (userRepository.existsByEmailIgnoreCase(user.getEmail())) {
             throw new IllegalArgumentException("An account with this email already exists");
@@ -44,8 +45,10 @@ public class UserService {
     }
 
     public User updateUser(Long id, UserUpdateRequest updatedUser) {
+        // Retrieve the existing account before updating its details.
         User existingUser = getUserById(id);
 
+        // Ensure the updated email is not already used by another account.
         if (userRepository.existsByEmailIgnoreCaseAndIdNot(
                 updatedUser.getEmail(), id)) {
             throw new IllegalArgumentException(
@@ -60,12 +63,13 @@ public class UserService {
 
     public void deleteUser(Long id) {
         User existingUser = getUserById(id);
-
+        // Prevent deleting an account that is linked to a player profile.
         if (playerProfileRepository.existsByUser_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a user account while a player profile is linked to it");
         }
 
+        // Prevent deleting an account that is linked to a facility manager profile.
         if (facilityManagerProfileRepository.existsByUser_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a user account while a facility manager profile is linked to it");

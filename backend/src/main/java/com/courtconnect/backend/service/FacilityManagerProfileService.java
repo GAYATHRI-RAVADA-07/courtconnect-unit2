@@ -39,11 +39,13 @@ public class FacilityManagerProfileService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
+        // Ensure only facility manager accounts can have facility manager profiles.
         if (user.getAccountType() != AccountType.FACILITY_MANAGER) {
             throw new IllegalArgumentException(
                     "Only FACILITY_MANAGER accounts can be linked to facility manager profiles");
         }
 
+        // Prevent one user account from being linked to multiple facility manager profiles.
         if (facilityManagerRepository.existsByUser_Id(userId)) {
             throw new IllegalArgumentException(
                     "This user account is already linked to another facility manager profile");
@@ -73,6 +75,7 @@ public class FacilityManagerProfileService {
     public FacilityManagerProfile updateFacilityManagerProfile(
             Long id, FacilityManagerProfile updatedProfile) {
 
+        // Retrieve the existing profile before updating its details.
         FacilityManagerProfile existingProfile = getFacilityManagerProfileById(id);
 
         existingProfile.setPhone(updatedProfile.getPhone());
@@ -82,7 +85,7 @@ public class FacilityManagerProfileService {
 
     public void deleteFacilityManagerProfile(Long id) {
         FacilityManagerProfile existingProfile = getFacilityManagerProfileById(id);
-
+        // Prevent deleting a facility manager profile that still manages courts.
         if (courtRepository.existsByFacilityManager_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a facility manager profile that manages courts");

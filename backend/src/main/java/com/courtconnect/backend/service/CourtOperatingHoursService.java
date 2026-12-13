@@ -1,4 +1,3 @@
-
 package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.ResourceNotFoundException;
@@ -42,6 +41,7 @@ public class CourtOperatingHoursService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Court not found"));
 
+        // Each court can have only one operating hours configuration.
         if (operatingHoursRepository.existsByCourt_Id(courtId)) {
             throw new IllegalArgumentException(
                     "Operating hours already exist for this court");
@@ -80,6 +80,7 @@ public class CourtOperatingHoursService {
 
         Long courtId = getCourtId(updatedHours);
 
+        // Keep operating hours associated with their original court.
         if (!existingHours.getCourt().getId().equals(courtId)) {
             throw new IllegalArgumentException(
                     "Operating hours cannot be reassigned to another court");
@@ -89,9 +90,11 @@ public class CourtOperatingHoursService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Court not found"));
 
+        // Retrieve existing availability slots before changing operating hours.
         List<CourtAvailability> existingAvailabilities =
                 availabilityRepository.findByCourt_Id(courtId);
 
+        // Prevent reducing operating hours if existing availability falls outside the new hours.
         boolean hasOutOfHoursAvailability =
                 existingAvailabilities.stream()
                         .anyMatch(availability ->
@@ -115,6 +118,7 @@ public class CourtOperatingHoursService {
 
         CourtOperatingHours existingHours = getOperatingHoursById(id);
 
+        // Operating hours cannot be deleted while the court has availability records.
         if (availabilityRepository.existsByCourt_Id(
                 existingHours.getCourt().getId())) {
             throw new IllegalArgumentException(
@@ -132,6 +136,7 @@ public class CourtOperatingHoursService {
                     "Opening time and closing time are required");
         }
 
+        // Ensure closing time is later than opening time.
         if (!operatingHours.getCloseTime()
                 .isAfter(operatingHours.getOpenTime())) {
             throw new IllegalArgumentException(

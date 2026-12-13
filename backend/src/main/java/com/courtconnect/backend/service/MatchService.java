@@ -1,4 +1,3 @@
-
 package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.MatchTimeConflictException;
@@ -21,6 +20,7 @@ import java.util.List;
 public class MatchService {
 
     private final MatchRepository matchRepository;
+    // Retrieve the creator and selected court availability from the database.
     private final PlayerProfileRepository playerProfileRepository;
     private final CourtAvailabilityRepository courtAvailabilityRepository;
     private final MatchParticipationService matchParticipationService;
@@ -67,6 +67,7 @@ public class MatchService {
                                 "Court availability not found"));
         validateSportMatchesCourt(match.getSport(), availability);
 
+        // Only allow matches to be created using available court time slots.
         if (availability.getStatus() != AvailabilityStatus.AVAILABLE) {
             throw new IllegalArgumentException(
                     "Court availability is not available");
@@ -83,6 +84,7 @@ public class MatchService {
                     "Match time must be within court availability");
         }
 
+        // Check for existing matches that overlap with the requested court and time.
         List<Match> overlappingMatches =
                 matchRepository.findOverlappingMatches(
                         availability.getCourt().getId(),
@@ -138,6 +140,7 @@ public class MatchService {
                     "Cannot update a cancelled match");
         }
 
+        // Prevent reducing the player limit below the number of existing participants.
         long joinedPlayers =
                 matchParticipationService.getJoinedParticipantCount(matchId);
 
@@ -171,6 +174,7 @@ public class MatchService {
                         updatedMatch.getEndTime()
                 );
 
+        // Exclude the current match when checking for scheduling conflicts.
         boolean hasConflict = overlappingMatches.stream()
                 .anyMatch(match -> !match.getId().equals(matchId));
 
@@ -196,6 +200,7 @@ public class MatchService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Match not found"));
 
+        // Mark the match as cancelled instead of permanently deleting it.
         match.setStatus(MatchStatus.CANCELLED);
 
         matchRepository.save(match);
@@ -205,6 +210,7 @@ public class MatchService {
             String matchSport,
             CourtAvailability availability) {
 
+        // Ensure the match sport is compatible with the selected court.
         String courtSport = availability.getCourt().getSport();
 
         if (matchSport == null

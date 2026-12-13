@@ -1,4 +1,3 @@
-
 package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.InvalidParticipationStatusException;
@@ -38,20 +37,20 @@ public class MatchParticipationService {
     @Transactional
     public MatchParticipation joinMatch(Long playerId, Long matchId) {
 
-        // 1. Check whether the match exists
+        // Retrieve the match the player wants to join.
         Match match = matchRepository.findById(matchId)
                 .orElseThrow(() -> new ResourceNotFoundException("Match not found"));
 
-        // 2. Check whether the player exists
+        // Retrieve the player requesting to join.
         PlayerProfile player = playerProfileRepository.findById(playerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Player not found"));
 
-        // 3. Check for an existing participation
+        // Check whether this player has a participation record for the match.
         Optional<MatchParticipation> existingParticipation =
                 matchParticipationRepository.findByPlayer_IdAndMatch_Id(
                         playerId, matchId);
 
-        // 4. Prevent duplicate joining
+        // Prevent players from joining the same match more than once.
         if (existingParticipation.isPresent()
                 && existingParticipation.get().getStatus()
                 == ParticipationStatus.JOINED) {
@@ -59,23 +58,23 @@ public class MatchParticipationService {
                     "Player has already joined the match");
         }
 
-        // 5. Check whether the match is open
+        // Only allow players to join matches that are open.
         if (match.getStatus() != MatchStatus.OPEN) {
             throw new MatchNotOpenException(
                     "This match is not open for joining");
         }
 
-        // 6. Count currently joined players
+        // Count the players who have already joined.
         long currentPlayers =
                 matchParticipationRepository.countByMatch_IdAndStatus(
                         matchId, ParticipationStatus.JOINED);
 
-        // 7. Check match capacity
+        // Prevent joining when the match has reached its player limit.
         if (currentPlayers >= match.getMaxPlayers()) {
             throw new RuntimeException("Match is already full");
         }
 
-        // 8. Reactivate an existing LEFT participation
+        // Reactivate a previous participation when the player rejoins.
         if (existingParticipation.isPresent()) {
 
             MatchParticipation participation =
@@ -94,7 +93,7 @@ public class MatchParticipationService {
             return savedParticipation;
         }
 
-        // 9. Create a new participation
+        // Create a participation record for a new player.
         MatchParticipation participation = new MatchParticipation(
                 ParticipationStatus.JOINED,
                 player,
@@ -104,7 +103,7 @@ public class MatchParticipationService {
         MatchParticipation savedParticipation =
                 matchParticipationRepository.save(participation);
 
-        // 10. Mark the match FULL when capacity is reached
+        // Mark the match as full when its player limit is reached.
         if (currentPlayers + 1 >= match.getMaxPlayers()) {
             match.setStatus(MatchStatus.FULL);
             matchRepository.save(match);
@@ -116,34 +115,35 @@ public class MatchParticipationService {
     @Transactional
     public MatchParticipation leaveMatch(Long playerId, Long matchId) {
 
-        //1.Find the match
+        // Retrieve the match the player wants to leave.
         Match match = matchRepository.findById(matchId)
                 .orElseThrow(() -> new ResourceNotFoundException("Match not found"));
 
-        //2.Find the player's participation
+        // Find the player's participation record for this match.
         MatchParticipation participation = matchParticipationRepository
                 .findByPlayer_IdAndMatch_Id(playerId, matchId)
                 .orElseThrow(() -> new ResourceNotFoundException("Participation not found"));
 
-        //3. Check whether the player has already left
+        // Prevent players from leaving a match they have not joined.
         if(participation.getStatus() != ParticipationStatus.JOINED) {
             throw new InvalidParticipationStatusException("Player has not joined this match");
         }
 
-        //4. Change participation status to LEFT
+        // Update the participation status instead of deleting the record.
         participation.setStatus(ParticipationStatus.LEFT);
 
-        //5. Reopen the match if it was full
+        // Reopen the match when a player leaves a full match.
         if (match.getStatus() == MatchStatus.FULL) {
             match.setStatus(MatchStatus.OPEN);
             matchRepository.save(match);
         }
 
-        //6.Save the participation
+        // Save the updated participation.
         return matchParticipationRepository.save(participation);
 
     }
 
+    // Return the number of players currently joined to a match.
     public long getJoinedParticipantCount(Long matchId) {
         return matchParticipationRepository.countByMatch_IdAndStatus(
                 matchId,

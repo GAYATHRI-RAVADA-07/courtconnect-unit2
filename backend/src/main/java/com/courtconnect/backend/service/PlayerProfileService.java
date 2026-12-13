@@ -43,11 +43,13 @@ public class PlayerProfileService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
+        // Ensure only player accounts can have player profiles.
         if (user.getAccountType() != AccountType.PLAYER) {
             throw new IllegalArgumentException(
                     "Only PLAYER accounts can be linked to player profiles");
         }
 
+        // Prevent one user account from being linked to multiple player profiles.
         if (playerProfileRepository.existsByUser_Id(userId)) {
             throw new IllegalArgumentException(
                     "This user account is already linked to another player profile");
@@ -75,13 +77,14 @@ public class PlayerProfileService {
     }
 
     public PlayerProfile updatePlayerProfile(Long id, PlayerProfile updatedProfile) {
+        // Retrieve the existing profile before updating its details.
         PlayerProfile existingProfile = getPlayerProfileById(id);
 
         existingProfile.setName(updatedProfile.getName());
         existingProfile.setSkillLevel(updatedProfile.getSkillLevel());
         existingProfile.setPhone(updatedProfile.getPhone());
         existingProfile.setAboutMe(updatedProfile.getAboutMe());
-
+        // Validate the linked user account when an account ID is provided.
         if (updatedProfile.getUser() != null
                 && updatedProfile.getUser().getId() != null) {
 
@@ -109,12 +112,12 @@ public class PlayerProfileService {
 
     public void deletePlayerProfile(Long id) {
         PlayerProfile existingProfile = getPlayerProfileById(id);
-
+        // Prevent deleting a player profile that has created matches.
         if (matchRepository.existsByCreatedByPlayer_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a player profile that has created matches");
         }
-
+        // Prevent deleting a player profile with existing participation records.
         if (matchParticipationRepository.existsByPlayer_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a player profile that has participation records");
