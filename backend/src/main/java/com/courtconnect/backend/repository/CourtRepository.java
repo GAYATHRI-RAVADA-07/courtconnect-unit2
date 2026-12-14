@@ -15,4 +15,6 @@ public interface CourtRepository extends JpaRepository<Court, Long> {
     List<Court> findByLocationContainingIgnoreCase(String location);
 
     boolean existsByFacilityManager_Id(Long facilityManagerId);
+
+    List<Court> findByFacilityManager_Id(Long facilityManagerId);
 }

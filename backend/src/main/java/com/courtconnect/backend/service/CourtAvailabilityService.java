@@ -1,4 +1,3 @@
-
 package com.courtconnect.backend.service;
 
 import com.courtconnect.backend.exception.ResourceNotFoundException;
@@ -39,6 +38,7 @@ public class CourtAvailabilityService {
     public CourtAvailability createAvailability(
             CourtAvailability availability) {
 
+        // Validate the availability details before saving a new time slot.
         validateAvailability(availability);
 
         Long courtId = availability.getCourt().getId();
@@ -53,6 +53,7 @@ public class CourtAvailabilityService {
                                 new ResourceNotFoundException(
                                         "Operating hours not configured for this court"));
 
+        // Ensure the availability slot falls within the court's operating hours.
         validateWithinOperatingHours(availability, operatingHours);
         validateNoOverlap(availability, null);
 
@@ -94,6 +95,7 @@ public class CourtAvailabilityService {
         CourtAvailability existingAvailability =
                 getAvailabilityById(id);
 
+        // Prevent changes to availability that is already assigned to a match.
         if (matchRepository.existsByAvailability_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot update availability that is already used by a match");
@@ -134,6 +136,7 @@ public class CourtAvailabilityService {
 
         CourtAvailability availability = getAvailabilityById(id);
 
+        // Prevent deletion of availability that is already assigned to a match.
         if (matchRepository.existsByAvailability_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete availability that is already used by a match");
@@ -152,6 +155,7 @@ public class CourtAvailabilityService {
                     "Availability date, start time, end time and status are required");
         }
 
+        // Do not allow new availability slots to be created for past dates.
         if (availability.getAvailabilityDate().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
                     "Availability date cannot be in the past");
@@ -173,6 +177,7 @@ public class CourtAvailabilityService {
             CourtAvailability availability,
             CourtOperatingHours operatingHours) {
 
+        // Check that the entire availability period fits within operating hours.
         if (availability.getStartTime()
                 .isBefore(operatingHours.getOpenTime())
                 || availability.getEndTime()
@@ -186,6 +191,7 @@ public class CourtAvailabilityService {
     private void validateNoOverlap(
             CourtAvailability availability, Long excludedId) {
 
+        // Find availability slots for the same court and date that overlap in time.
         List<CourtAvailability> overlapping =
                 availabilityRepository
                         .findByCourt_IdAndAvailabilityDateAndStartTimeLessThanAndEndTimeGreaterThan(
@@ -194,6 +200,7 @@ public class CourtAvailabilityService {
                                 availability.getEndTime(),
                                 availability.getStartTime());
 
+        // Ignore the current slot during updates, but reject all other overlaps.
         boolean hasConflict = overlapping.stream()
                 .anyMatch(existing ->
                         excludedId == null

@@ -1,0 +1,40 @@
+.edit-court-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.edit-court-form h3 {
+    margin: 0 0 0.5rem;
+    color: var(--text);
+}
+
+.edit-court-form label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.edit-court-form input,
+.edit-court-form select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+.edit-court-form .btn-primary {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.edit-court-form .btn-secondary {
+    width: 100%;
+    margin-top: 0.25rem;
+}

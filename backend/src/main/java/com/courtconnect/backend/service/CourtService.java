@@ -16,6 +16,7 @@ import java.util.List;
 public class CourtService {
 
     private final CourtRepository courtRepository;
+    // Verify the facility manager before assigning the court.
     private final FacilityManagerProfileRepository facilityManagerRepository;
     private final CourtAvailabilityRepository availabilityRepository;
     private final MatchRepository matchRepository;
@@ -43,6 +44,7 @@ public class CourtService {
 
     public List<Court> getAllCourts(String sport, String location) {
 
+        // Apply sport and location filters based on the search criteria provided.
         if (sport != null && location != null) {
             return courtRepository
                     .findBySportContainingIgnoreCaseAndLocationContainingIgnoreCase(
@@ -60,6 +62,11 @@ public class CourtService {
         return courtRepository.findAll();
     }
 
+    public List<Court> getCourtsByFacilityManager(Long facilityManagerId) {
+        return courtRepository.findByFacilityManager_Id(facilityManagerId);
+    }
+
+    // Retrieve the existing court before applying the updated details.
     public Court getCourtById(Long id) {
         return courtRepository.findById(id)
                 .orElseThrow(() ->
@@ -79,14 +86,17 @@ public class CourtService {
         return courtRepository.save(existingCourt);
     }
 
+    // Prevent deleting a court that still has operating hours configured.
     public void deleteCourt(Long id) {
         Court existingCourt = getCourtById(id);
 
+        // Prevent deleting a court that still has availability records.
         if (operatingHoursRepository.existsByCourt_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a court that has operating hours configured");
         }
 
+        // Prevent deleting a court associated with existing matches.
         if (availabilityRepository.existsByCourt_Id(id)) {
             throw new IllegalArgumentException(
                     "Cannot delete a court that has availability records");

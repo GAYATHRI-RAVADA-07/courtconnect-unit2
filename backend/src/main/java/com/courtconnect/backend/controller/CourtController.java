@@ -37,6 +37,12 @@ public class CourtController {
         return ResponseEntity.ok(courtService.getCourtById(id));
     }
 
+    @GetMapping("/manager/{managerId}")
+    public List<Court> getCourtsByFacilityManager(
+            @PathVariable Long managerId) {
+        return courtService.getCourtsByFacilityManager(managerId);
+    }
+
     @PutMapping("/{id}")
     public Court updateCourt(
             @PathVariable Long id,

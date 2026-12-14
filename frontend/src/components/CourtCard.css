@@ -1,8 +1,9 @@
 .court-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 1.5rem;
+    justify-content: flex-start;
+    gap: 0.85rem;
+    padding: 1.15rem;
     background: var(--white);
     border: 1px solid var(--border);
     border-top: 4px solid var(--primary);
@@ -22,8 +23,8 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.65rem;
     border-bottom: 1px solid var(--border);
 }
 
@@ -77,7 +78,7 @@
 .card-details {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.4rem;
 }
 
 .detail-row {
@@ -97,4 +98,157 @@
     color: var(--text);
     font-weight: 600;
     text-align: right;
+}
+
+
+/* Operating Hours */
+
+.operating-hours-section {
+    margin-top: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.operating-hours-section h4 {
+    margin: 0.35rem 0 0.65rem;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.operating-hours-section p {
+    margin: 0.5rem 0 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.operating-hours-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.operating-hours-header h4 {
+    margin: 0;
+}
+
+.operating-hours-header .btn-primary {
+    width: auto;
+    white-space: nowrap;
+}
+
+.operating-hours-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.operating-hours-form label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.operating-hours-form input {
+    padding: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.operating-hours-section button,
+.operating-hours-form button {
+    margin-top: 0.5rem;
+}
+
+.form-success {
+    color: var(--success) !important;
+    font-size: 0.9rem;
+}
+
+.operating-hours-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Dashboard button styles */
+
+.btn-primary,
+.btn-secondary,
+.btn-edit,
+.btn-delete,
+.btn-edit-court {
+    padding: 0.65rem 1rem;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Primary action */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #174fc4;
+    transform: translateY(-1px);
+}
+
+/* Secondary action */
+.btn-secondary {
+    background-color: #f1f3f5;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background-color: #e2e6ea;
+}
+
+/* Edit availability */
+.btn-edit {
+    background-color: #eaf1ff;
+    color: var(--primary);
+    border: 1px solid #cbdcff;
+}
+
+.btn-edit:hover {
+    background-color: #dce8ff;
+}
+
+/* Delete availability */
+.btn-delete {
+    background-color: #fff0f0;
+    color: #c62828;
+    border: 1px solid #f5c2c2;
+}
+
+.btn-delete:hover {
+    background-color: #ffe0e0;
+}
+
+/* Edit Court */
+.btn-edit-court {
+    width: 100%;
+    margin-top: 1.5rem;
+    background-color: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.btn-edit-court:hover {
+    background-color: #174fc4;
+    transform: translateY(-1px);
+}
+
+/* Disabled buttons */
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

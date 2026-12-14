@@ -23,11 +23,21 @@ function Header({ selectedAccount, onAccountChange }) {
             </Link>
 
             <nav className="navigation">
-                <Link to="/">Home</Link>
-                <Link to="/matches">Matches</Link>
-                <Link to="/courts">Courts</Link>
-                <Link to="/about">About</Link>
-                <Link to="/profile">Profile</Link>
+                {selectedAccount.accountType === "PLAYER" ? (
+                    <>
+                        <Link to="/">Home</Link>
+                        <Link to="/matches">Matches</Link>
+                        <Link to="/courts">Courts</Link>
+                        <Link to="/about">About</Link>
+                        <Link to="/profile">Profile</Link>
+                    </>
+                ) : (
+                    <>
+                        <Link to="/dashboard">Dashboard</Link>
+                        <Link to="/about">About</Link>
+                        <Link to="/profile">Profile</Link>
+                    </>
+                )}
             </nav>
 
             <div className="test-account-selector">

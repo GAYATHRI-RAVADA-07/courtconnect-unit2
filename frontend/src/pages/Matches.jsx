@@ -352,19 +352,23 @@ function Matches({ selectedAccount }) {
             </div>
         )}
 
+
         {matchToCancel !== null && (
             <div className="cancel-confirmation">
                 <p>Are you sure you want to cancel this match?</p>
 
-                <Button onClick={confirmCancelMatch}>
-                    Yes, Cancel Match
-                </Button>
+                <div className="cancel-confirmation-actions">
+                    <Button onClick={confirmCancelMatch}>
+                        Yes, Cancel Match
+                    </Button>
 
-                <Button onClick={() => setMatchToCancel(null)}>
-                    No, Go Back
-                </Button>
+                    <Button onClick={() => setMatchToCancel(null)}>
+                        No, Go Back
+                    </Button>
+                </div>
             </div>
         )}
+
     </main>
   );
 }
