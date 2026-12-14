@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import MatchList from "../components/MatchList";
 import CreateMatchForm from "../components/CreateMatchForm";
 import EditMatchForm from "../components/EditMatchForm";
-import { matches as initialMatches } from "../mockdata/matches";
 import Button from "../components/Button";
 import "./Matches.css";
 
