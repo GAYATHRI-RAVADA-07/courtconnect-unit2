@@ -1,7 +1,7 @@
 import CourtCard from "./CourtCard";
 import "./CourtList.css";
 
-function CourtList({ courts, onEditCourt}) {
+function CourtList({ courts, onEditCourt, editingCourtId, editForm }) {
   return (
     <div className="court-grid">
       {courts.map((court) => (
@@ -9,6 +9,8 @@ function CourtList({ courts, onEditCourt}) {
               key={court.id}
               court={court}
               onEditCourt={onEditCourt}
+              isEditing={editingCourtId === court.id}
+              editForm={editForm}
           />
       ))}
     </div>

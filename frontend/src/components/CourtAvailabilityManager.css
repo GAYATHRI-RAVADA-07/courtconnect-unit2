@@ -1,45 +1,84 @@
 .availability-section {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
     border-top: 1px solid var(--border);
 }
 
-.availability-section h4 {
-    margin-bottom: 1rem;
-}
+/* Court Availability heading and Add Availability button */
 
-.availability-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.availability-item {
+.availability-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.availability-header h4 {
+    margin: 0;
+}
+
+.availability-header .btn-primary {
+    width: auto;
+    white-space: nowrap;
+}
+
+/* Availability list */
+
+.availability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.availability-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.7rem;
     background: var(--background);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 7px;
+}
+
+.availability-item > div:first-child {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    min-width: 0;
+}
+
+.availability-item strong {
+    font-size: 0.9rem;
+    color: var(--text);
 }
 
 .availability-item p {
-    margin: 0.35rem 0 0;
+    margin: 0;
     color: var(--text-light);
+    font-size: 0.85rem;
 }
 
 .availability-status {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
+    white-space: nowrap;
 }
+
+.availability-item button {
+    min-width: 60px;
+    padding: 0.45rem 0.65rem;
+}
+
+/* Availability form */
 
 .availability-form {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     padding: 1rem;
     background: var(--background);
     border: 1px solid var(--border);
@@ -67,40 +106,33 @@
     font-size: 1rem;
 }
 
-/* Improve availability layout inside court cards */
-
-.availability-section > button {
-    width: 100%;
-    margin-bottom: 1rem;
-}
-
-.availability-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.75rem;
-    align-items: center;
-}
-
-.availability-item > div:first-child {
-    min-width: 0;
-}
-
-.availability-item > strong,
-.availability-item p {
-    overflow-wrap: anywhere;
-}
-
-.availability-status {
-    grid-column: 2;
-    justify-self: end;
-}
-
-.availability-item button {
-    min-width: 65px;
-}
+/* Mobile layout */
 
 @media (max-width: 700px) {
+    .availability-header {
+        gap: 0.5rem;
+    }
+
+    .availability-header .btn-primary {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.85rem;
+    }
+
     .availability-item {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.5rem;
+    }
+
+    .availability-item > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .availability-status {
+        justify-self: start;
+    }
+
+    .availability-item button {
+        min-width: 55px;
     }
 }
+

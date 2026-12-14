@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import CourtList from "../../components/CourtList";
 import "./FacilityManagerDashboard.css";
+import EditCourtForm from "../../components/EditCourtForm";
 
 function FacilityManagerDashboard({ selectedAccount }) {
     const [courts, setCourts] = useState([]);
@@ -64,6 +65,15 @@ function FacilityManagerDashboard({ selectedAccount }) {
         setShowCourtForm(true);
     };
 
+    const handleCancelEdit = () => {
+        setEditingCourt(null);
+        setShowCourtForm(false);
+        setCourtName("");
+        setSport("");
+        setLocation("");
+        setFormError("");
+    };
+
     const handleAddCourt = async (event) => {
         event.preventDefault();
         setFormError("");
@@ -117,6 +127,7 @@ function FacilityManagerDashboard({ selectedAccount }) {
         }
     };
 
+
     if (selectedAccount.accountType !== "FACILITY_MANAGER") {
         return <main><h1>Manager access only</h1></main>;
     }
@@ -131,8 +142,7 @@ function FacilityManagerDashboard({ selectedAccount }) {
 
     return (
         <main className="manager-dashboard">
-            <h1>Facility Manager Dashboard</h1>
-            <p>Manage your courts and availability.</p>
+
 
             <section className="manager-courts-section">
                 <div className="manager-section-header">
@@ -153,7 +163,7 @@ function FacilityManagerDashboard({ selectedAccount }) {
                         {showCourtForm ? "Close Form" : "Add Court"}
                     </button>
                 </div>
-                {showCourtForm && (
+                {showCourtForm && !editingCourt && (
                     <form className="add-court-form" onSubmit={handleAddCourt}>
                         {formError && <p className="form-error">{formError}</p>}
 
@@ -194,6 +204,20 @@ function FacilityManagerDashboard({ selectedAccount }) {
                         <button type="submit" className="btn-primary">
                             {editingCourt ? "Update Court" : "Save Court"}
                         </button>
+
+                        <button
+                            type="button"
+                            className="btn-secondary"
+                            onClick={() => {
+                                setShowCourtForm(false);
+                                setCourtName("");
+                                setSport("");
+                                setLocation("");
+                                setFormError("");
+                            }}
+                        >
+                            Cancel
+                        </button>
                     </form>
                 )}
                 {courts.length === 0 ? (
@@ -202,6 +226,22 @@ function FacilityManagerDashboard({ selectedAccount }) {
                     <CourtList
                         courts={courts}
                         onEditCourt={handleEditCourt}
+                        editingCourtId={editingCourt?.id}
+                        editForm={
+                            showCourtForm && editingCourt ? (
+                                <EditCourtForm
+                                    courtName={courtName}
+                                    setCourtName={setCourtName}
+                                    sport={sport}
+                                    setSport={setSport}
+                                    location={location}
+                                    setLocation={setLocation}
+                                    formError={formError}
+                                    onSubmit={handleAddCourt}
+                                    onCancel={handleCancelEdit}
+                                />
+                            ) : null
+                        }
                     />
                 )}
             </section>

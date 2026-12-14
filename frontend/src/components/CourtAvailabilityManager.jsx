@@ -175,25 +175,27 @@ function CourtAvailabilityManager({ court, canManage = false }) {
 
     return (
         <div className="availability-section">
-            <h4>Court Availability</h4>
+            <div className="availability-header">
+                <h4>Court Availability</h4>
 
-            {canManage && (
-                <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={() => {
-                        setMessage("");
-                        setError("");
-                        setAvailabilityDate("");
-                        setStartTime("");
-                        setEndTime("");
-                        setEditingAvailability(null);
-                        setShowForm(true);
-                    }}
-                >
-                    Add Availability
-                </button>
-            )}
+                {canManage && (
+                    <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={() => {
+                            setMessage("");
+                            setError("");
+                            setAvailabilityDate("");
+                            setStartTime("");
+                            setEndTime("");
+                            setEditingAvailability(null);
+                            setShowForm(true);
+                        }}
+                    >
+                        Add Availability
+                    </button>
+                )}
+            </div>
 
 
             {canManage && showForm && (

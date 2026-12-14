@@ -2,7 +2,12 @@ import { useState, useEffect } from "react";
 import "./CourtCard.css";
 import CourtAvailabilityManager from "./CourtAvailabilityManager";
 
-function CourtCard({ court, onEditCourt }) {
+function CourtCard({
+                       court,
+                       onEditCourt,
+                       isEditing,
+                       editForm
+                   }) {
     const isActive = court.status === "ACTIVE";
 
     const [operatingHours, setOperatingHours] = useState(null);
@@ -141,7 +146,19 @@ function CourtCard({ court, onEditCourt }) {
             </div>
 
             <div className="operating-hours-section">
-                <h4>Operating Hours</h4>
+                <div className="operating-hours-header">
+                    <h4>Operating Hours</h4>
+
+                    {onEditCourt && !loadingHours && (
+                        <button
+                            type="button"
+                            className="btn-primary"
+                            onClick={handleOpenHoursForm}
+                        >
+                            {operatingHours ? "Edit Operating Hours" : "Set Operating Hours"}
+                        </button>
+                    )}
+                </div>
 
                 {loadingHours ? (
                     <p>Loading operating hours...</p>
@@ -160,18 +177,6 @@ function CourtCard({ court, onEditCourt }) {
 
                 {hoursMessage && (
                     <p className="form-success">{hoursMessage}</p>
-                )}
-
-                {onEditCourt && !loadingHours && (
-                    <button
-                        type="button"
-                        className="btn-primary"
-                        onClick={handleOpenHoursForm}
-                    >
-                        {operatingHours
-                            ? "Edit Operating Hours"
-                            : "Set Operating Hours"}
-                    </button>
                 )}
 
                 {onEditCourt && showHoursForm && (
@@ -231,6 +236,7 @@ function CourtCard({ court, onEditCourt }) {
                     Edit Court
                 </button>
             )}
+            {isEditing && editForm}
         </div>
     );
 }
