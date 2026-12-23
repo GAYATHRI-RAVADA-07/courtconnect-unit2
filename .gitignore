@@ -1,4 +1,4 @@
-cat > .gitignore <<'EOF'
+
 .DS_Store
 .idea/
 node_modules/
@@ -6,4 +6,3 @@ dist/
 .env
 .env.*
 !.env.example
-EOF
